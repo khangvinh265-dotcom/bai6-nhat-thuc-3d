@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 6: Nhật Thực, Nguyệt Thực, Thủy Triều — Chuyên đề Vật lí 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Three.js classic UMD build for zero-CORS file:// compatibility (with synchronous fallback CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');
+    }
+  </script>
+</head>
+<body>
+  <!-- Fixed 16:9 Presentation Viewport (zero scrollbars at every resolution) -->
+  <div class="deck-viewport" id="deck-viewport">
+
+    <!-- WebGL 3D Canvas locked 1:1 to the scaled 16:9 stage rectangle -->
+    <canvas id="space-canvas" aria-label="Mô hình 3D hệ Mặt Trời - Trái Đất - Mặt Trăng"></canvas>
+    <canvas id="fallback-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle optical vignette, film grain & Slide 1 solar rim glow -->
+    <div class="stage-overlay-layer" id="stage-overlay-layer" aria-hidden="true">
+      <div id="ambient-vignette"></div>
+      <div id="sun-flare-overlay"></div>
+      <div id="film-grain"></div>
+    </div>
+
+    <!-- Fixed 1920x1080 Stage scaled uniformly by JS (1024x576 = 0.5333x, 1280x720 = 0.6667x, 1920x1080 = 1x) -->
+    <div class="deck-stage" id="deck-stage">
+
+      <!-- Dynamic 3D-Projected Annotation Labels (live in exact 1920x1080 stage coordinates) -->
+      <div id="scene-labels-layer" aria-hidden="true"></div>
+
+      <main class="slides-deck" id="slides-deck">
+
+        <!-- ==================== SLIDE 1: TRANG BÌA ==================== -->
+        <section class="slide active visible" data-slide="0" data-section="Trang bìa" data-title="Bài 6: Nhật thực, Nguyệt thực, Thủy triều">
+          <div class="slide-inner slide-1-layout">
+            <div class="hero-copy">
+              <div class="editorial-eyebrow reveal">CHUYÊN ĐỀ VẬT LÍ 10 · NHÓM 3</div>
+              <h1 class="hero-title reveal">
+                BÀI 6: NHẬT THỰC,<br />
+                NGUYỆT THỰC,<br />
+                THỦY TRIỀU
+              </h1>
+              <div class="hero-rule reveal" aria-hidden="true"></div>
+              <div class="hero-parts reveal">
+                <div class="hero-part part-white">
+                  <span class="part-idx">I</span>
+                  <span>PHẦN I – TRÁI ĐẤT VÀ MẶT TRĂNG</span>
+                </div>
+                <div class="hero-part part-gold">
+                  <span class="part-idx">II</span>
+                  <span>PHẦN II – NHẬT THỰC</span>
+                </div>
+              </div>
+              <p class="hero-hint reveal">Chuyên đề Vật lí 10 - Nhóm 3 &nbsp;·&nbsp; Dùng phím ← → hoặc Space để trình chiếu</p>
+            </div>
+            <div class="hero-3d-spacer" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: CÂU HỎI MỞ ĐẦU ==================== -->
+        <section class="slide" data-slide="1" data-section="Khởi động thảo luận" data-title="Câu hỏi mở đầu">
+          <div class="slide-inner slide-2-layout">
+            <div class="question-column">
+              <div class="editorial-eyebrow reveal">CÂU HỎI MỞ ĐẦU</div>
+              <blockquote class="big-question reveal">
+                “Theo các bạn, Trái Đất và Mặt Trăng có những chuyển động nào, và điều gì khiến hai thiên thể này luôn gắn bó với nhau trong không gian vũ trụ?”
+              </blockquote>
+              <div class="inline-controls reveal">
+                <button class="ctrl-btn active" id="s2-toggle-gravity">Liên kết hấp dẫn</button>
+                <button class="ctrl-btn" id="s2-toggle-pause">Tạm dừng</button>
+              </div>
+            </div>
+            <div class="s2-3d-spacer" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: I. TRÁI ĐẤT VÀ MẶT TRĂNG ==================== -->
+        <section class="slide" data-slide="2" data-section="Phần I – Trái Đất & Mặt Trăng" data-title="I. Trái Đất và Mặt Trăng">
+          <div class="slide-inner slide-3-layout" id="slide-3-layout">
+            <header class="slide-header reveal">
+              <h2 class="slide-heading">I. TRÁI ĐẤT VÀ MẶT TRĂNG</h2>
+              <div class="seg-group" role="group" aria-label="Chế độ quan sát 3D">
+                <button class="seg-btn active" data-s3-focus="both">Toàn cảnh</button>
+                <button class="seg-btn" data-s3-focus="earth">Cận cảnh Trái Đất</button>
+                <button class="seg-btn" data-s3-focus="moon">Cận cảnh Mặt Trăng</button>
+              </div>
+            </header>
+
+            <!-- Center distance readout (fades out cleanly in close-up inspect modes) -->
+            <div class="distance-callout reveal" id="s3-distance-callout">
+              <div class="distance-number">≈ 384 000 km</div>
+              <div class="distance-line" aria-hidden="true">
+                <span class="arrow-cap">‹</span>
+                <span class="dashed-beam"></span>
+                <span class="arrow-cap">›</span>
+              </div>
+              <div class="distance-caption">khoảng cách trung bình Trái Đất – Mặt Trăng</div>
+            </div>
+
+            <!-- Two Editorial Columns (glide cleanly to opposite half in close-up inspect modes -> ZERO occlusion!) -->
+            <article class="s3-info-col col-earth reveal" id="s3-card-earth">
+              <div class="col-header">
+                <h3>Trái Đất</h3>
+                <span class="col-meta">Đường kính ≈ 12 756 km</span>
+              </div>
+              <ul class="clean-list">
+                <li>Dạng gần hình cầu, hơi dẹt ở hai cực Bắc và Nam</li>
+                <li>Đường kính qua xích đạo: khoảng <strong>12756 km</strong></li>
+                <li>Lớp vỏ ngoài cùng rắn</li>
+                <li>Khoảng <strong>71%</strong> bề mặt phủ đại dương</li>
+              </ul>
+            </article>
+
+            <article class="s3-info-col col-moon reveal" id="s3-card-moon">
+              <div class="col-header">
+                <h3>Mặt Trăng</h3>
+                <span class="col-meta">Vệ tinh tự nhiên</span>
+              </div>
+              <ul class="clean-list">
+                <li>Vệ tinh tự nhiên duy nhất của Trái Đất</li>
+                <li>Nhỏ hơn Trái Đất khoảng <strong>4 lần</strong></li>
+                <li>Cách Trái Đất trung bình khoảng <strong>384 000 km</strong></li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: TRÁI ĐẤT LUÔN CHUYỂN ĐỘNG ==================== -->
+        <section class="slide" data-slide="3" data-section="Phần I – Chuyển động Trái Đất" data-title="Trái Đất luôn chuyển động">
+          <div class="slide-inner slide-4-layout">
+            <header class="slide-header reveal">
+              <h2 class="slide-heading">TRÁI ĐẤT LUÔN CHUYỂN ĐỘNG</h2>
+              <div class="seg-group" role="group" aria-label="Tốc độ mô phỏng">
+                <button class="seg-btn active" data-s4-speed="1">Tốc độ 1×</button>
+                <button class="seg-btn" data-s4-speed="2.8">Tăng tốc 3×</button>
+                <button class="seg-btn" data-s4-speed="0">Tạm dừng</button>
+              </div>
+            </header>
+
+            <div class="s4-columns reveal">
+              <!-- Left Column: Tự quay -->
+              <div class="motion-col">
+                <div class="motion-kicker gold-text">CHUYỂN ĐỘNG TỰ QUAY</div>
+                <div class="open-3d-frame" id="viewport-s4-rotation" data-interactive-vp="s4rot">
+                  <span class="pole-tag pole-north">↑ Bắc</span>
+                  <span class="pole-tag pole-south">↓ Nam</span>
+                </div>
+                <p class="motion-desc">Trái Đất tự quay quanh trục Bắc – Nam</p>
+                <div class="stat-block">
+                  <div class="stat-value gold-text">23 giờ 56 phút 4 giây</div>
+                  <div class="stat-label">thời gian một vòng quay</div>
+                </div>
+              </div>
+
+              <div class="vertical-hairline" aria-hidden="true"></div>
+
+              <!-- Right Column: Quanh Mặt Trời -->
+              <div class="motion-col">
+                <div class="motion-kicker ice-text">CHUYỂN ĐỘNG QUANH MẶT TRỜI</div>
+                <div class="open-3d-frame" id="viewport-s4-orbit" data-interactive-vp="s4orb">
+                  <span class="orbit-tag-sun">Mặt Trời</span>
+                  <span class="orbit-tag-earth" id="s4-earth-tag">Trái Đất</span>
+                </div>
+                <p class="motion-desc">Quỹ đạo gần tròn</p>
+                <div class="dual-stats">
+                  <div class="stat-block">
+                    <div class="stat-value ice-text">365,25 ngày</div>
+                    <div class="stat-label">chu kì chuyển động</div>
+                  </div>
+                  <div class="stat-divider" aria-hidden="true"></div>
+                  <div class="stat-block">
+                    <div class="stat-value ice-text">108 000 km/h</div>
+                    <div class="stat-label">tốc độ trung bình</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: HOÀNG ĐẠO & BẠCH ĐẠO (5° & ĐIỂM NÚT) ==================== -->
+        <section class="slide" data-slide="4" data-section="Phần I – Hoàng đạo & Bạch đạo" data-title="Hoàng đạo, Bạch đạo & Điều kiện thẳng hàng">
+          <div class="slide-inner slide-5-layout">
+            <div class="s5-left-column">
+              <div class="s5-title-group reveal">
+                <h2 class="s5-title-main">TRÁI ĐẤT</h2>
+                <h2 class="s5-title-sub">VÀ MẶT TRĂNG</h2>
+              </div>
+
+              <div class="plane-note reveal">
+                <div class="plane-label ice-text">HOÀNG ĐẠO</div>
+                <p>Mặt phẳng chứa quỹ đạo của <strong class="gold-text">Trái Đất</strong> quanh <strong class="gold-text">Mặt Trời</strong></p>
+              </div>
+
+              <div class="plane-note reveal">
+                <div class="plane-label silver-text">BẠCH ĐẠO</div>
+                <p>Mặt phẳng chứa quỹ đạo của <strong class="gold-text">Mặt Trăng</strong> quanh Trái Đất</p>
+              </div>
+
+              <div class="s5-sim-controls reveal">
+                <div class="ctrl-caption">MÔ PHỎNG VỊ TRÍ THIÊN THỂ 3D</div>
+                <div class="s5-mode-stack">
+                  <button class="ctrl-btn active" data-s5-mode="solar">Trăng mới · Gần điểm nút (Nhật thực)</button>
+                  <button class="ctrl-btn" data-s5-mode="lunar">Trăng tròn · Gần điểm nút (Nguyệt thực)</button>
+                  <button class="ctrl-btn" data-s5-mode="offset">Lệch điểm nút (Không thẳng hàng)</button>
+                </div>
+                <button class="ctrl-btn subtle-toggle" id="s5-btn-angle">Chuyển sang góc thực tế 5°</button>
+              </div>
+            </div>
+
+            <div class="s5-right-column">
+              <div class="s5-3d-spacer" aria-hidden="true"></div>
+              <div class="s5-statement reveal">
+                <p>
+                  Mặt phẳng quỹ đạo của Mặt Trăng quay quanh Trái Đất và mặt phẳng quỹ đạo của Trái Đất quay quanh Mặt Trời lệch nhau một <strong class="gold-text">góc khoảng 5°</strong>.
+                </p>
+                <p>
+                  Khi Mặt Trời nằm trên (hoặc gần) đường thẳng giao giữa hai mặt phẳng này, đồng thời <strong class="gold-text">Mặt Trăng ở pha Trăng mới hoặc Trăng tròn và nằm gần điểm nút</strong> để ba thiên thể gần như thẳng hàng, thì sẽ xảy ra hiện tượng <strong class="gold-text">nhật thực</strong> hoặc <strong class="gold-text">nguyệt thực</strong> trên Trái Đất.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: II. NHẬT THỰC (ZERO OVERLAP LAYOUT) ==================== -->
+        <section class="slide" data-slide="5" data-section="Phần II – Nhật thực" data-title="II. Nhật thực">
+          <div class="slide-inner slide-6-layout">
+            <!-- Header kept 100% clean on left so upper sky above 3D cones is completely unobstructed -->
+            <header class="slide-header reveal">
+              <h2 class="slide-heading">II. NHẬT THỰC</h2>
+            </header>
+
+            <!-- Wide unobstructed 3D space for Sun -> Moon -> Umbra & Penumbra Cones -> Earth -->
+            <div class="s6-stage-spacer" aria-hidden="true"></div>
+
+            <!-- Bottom row: Definition on left, Sweep Controls cleanly docked beside it on right -->
+            <div class="s6-bottom-row reveal">
+              <div class="s6-definition-block">
+                <p>
+                  Nhật thực xảy ra khi ba thiên thể Mặt Trời, Mặt Trăng, Trái Đất gần như thẳng hàng và Mặt Trăng ở vị trí giữa. Mặt Trăng chắn ánh sáng Mặt Trời và tạo bóng tối, bóng nửa tối trên Trái Đất.
+                </p>
+              </div>
+              <div class="s6-controls-block">
+                <div class="s6-slider-head">
+                  <span>Quét bóng tối trên Trái Đất</span>
+                  <div class="s6-mini-btns">
+                    <button class="ctrl-btn compact active" id="s6-btn-auto">Tự động</button>
+                    <button class="ctrl-btn compact active" id="s6-btn-rays">Tia sáng</button>
+                  </div>
+                </div>
+                <input type="range" id="s6-sweep-slider" min="-100" max="100" value="0" aria-label="Quét bóng tối trên Trái Đất" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: NHẬT THỰC CÓ NHỮNG DẠNG NÀO? ==================== -->
+        <section class="slide" data-slide="6" data-section="Phần II – Các dạng nhật thực" data-title="Nhật thực có những dạng nào?">
+          <div class="slide-inner slide-7-layout">
+            <header class="slide-header reveal">
+              <h2 class="slide-heading">NHẬT THỰC CÓ NHỮNG DẠNG NÀO?</h2>
+            </header>
+
+            <div class="s7-columns reveal">
+              <!-- Column 1: Toàn phần -->
+              <article class="eclipse-col type-total" data-eclipse-type="total">
+                <div class="eclipse-3d-frame" id="viewport-s7-total"></div>
+                <div class="eclipse-rule rule-gold"></div>
+                <div class="eclipse-col-body">
+                  <h3 class="gold-text">NHẬT THỰC TOÀN PHẦN</h3>
+                  <ul class="clean-list compact">
+                    <li>Đĩa tối của Mặt Trăng che khuất hoàn toàn Mặt Trời</li>
+                    <li>Người quan sát nằm trong vùng bóng tối của Mặt Trăng</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Column 2: Hình khuyên -->
+              <article class="eclipse-col type-annular" data-eclipse-type="annular">
+                <div class="eclipse-3d-frame" id="viewport-s7-annular"></div>
+                <div class="eclipse-rule rule-ice"></div>
+                <div class="eclipse-col-body">
+                  <h3 class="ice-text">NHẬT THỰC HÌNH KHUYÊN</h3>
+                  <ul class="clean-list compact">
+                    <li>Mặt Trời, Mặt Trăng, Trái Đất thẳng hàng nhưng Mặt Trăng không che khuất hoàn toàn Mặt Trời</li>
+                    <li>Mặt Trời hiện như vòng sáng bao quanh đĩa Mặt Trăng</li>
+                    <li>Thường xảy ra khi Mặt Trăng ở xa Trái Đất</li>
+                  </ul>
+                </div>
+              </article>
+
+              <!-- Column 3: Một phần -->
+              <article class="eclipse-col type-partial" data-eclipse-type="partial">
+                <div class="eclipse-3d-frame" id="viewport-s7-partial"></div>
+                <div class="eclipse-rule rule-silver"></div>
+                <div class="eclipse-col-body">
+                  <h3 class="silver-text">NHẬT THỰC MỘT PHẦN</h3>
+                  <ul class="clean-list compact">
+                    <li>Ba thiên thể không hoàn toàn thẳng hàng</li>
+                    <li>Mặt Trăng chỉ che khuất một phần Mặt Trời</li>
+                    <li>Thường quan sát được ngoài đường đi của nhật thực trung tâm</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: NHẬT THỰC DIỄN RA NHƯ THẾ NÀO? ==================== -->
+        <section class="slide" data-slide="7" data-section="Phần II – Diễn biến nhật thực" data-title="Nhật thực diễn ra như thế nào?">
+          <div class="slide-inner slide-8-layout">
+            <header class="slide-header reveal">
+              <h2 class="slide-heading">NHẬT THỰC DIỄN RA NHƯ THẾ NÀO?</h2>
+              <div class="seg-group" role="group" aria-label="Chế độ diễn biến nhật thực">
+                <button class="seg-btn active" id="s8-mode-total">Toàn phần</button>
+                <button class="seg-btn" id="s8-mode-annular">Hình khuyên</button>
+                <button class="seg-btn" id="s8-btn-play">Tạm dừng</button>
+              </div>
+            </header>
+
+            <!-- Live 3D Transit Theater Strip -->
+            <div class="s8-theater reveal">
+              <div class="s8-3d-stage" id="viewport-s8-transit"></div>
+              <div class="s8-scrubber-bar">
+                <span class="scrubber-lbl">TIẾN TRÌNH</span>
+                <input type="range" id="s8-progress" min="0" max="1000" value="180" aria-label="Tiến trình nhật thực" />
+                <span class="scrubber-readout" id="s8-stage-readout">Giai đoạn 1 · Bắt đầu</span>
+              </div>
+            </div>
+
+            <!-- 4 Chronological Stages (scientifically accurate Stage 1 wording!) -->
+            <div class="s8-stages-row reveal">
+              <article class="stage-col active" data-stage="0">
+                <div class="stage-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="54" height="54">
+                    <circle cx="38" cy="40" r="24" fill="#F2B93B"/>
+                    <circle cx="58" cy="40" r="23" fill="#05070c"/>
+                  </svg>
+                </div>
+                <div class="stage-num">GIAI ĐOẠN 1</div>
+                <h3 class="stage-title">Bắt đầu</h3>
+                <p class="stage-desc">Đĩa Mặt Trăng bắt đầu che khuất Mặt Trời nhìn từ Trái Đất, từ rìa phải và phần bị che lớn dần.</p>
+              </article>
+
+              <div class="stage-arrow" aria-hidden="true">→</div>
+
+              <article class="stage-col" data-stage="1">
+                <div class="stage-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="54" height="54">
+                    <circle cx="38" cy="40" r="24" fill="#F2B93B"/>
+                    <circle cx="48" cy="40" r="23" fill="#05070c"/>
+                  </svg>
+                </div>
+                <div class="stage-num">GIAI ĐOẠN 2</div>
+                <h3 class="stage-title">Tiến đến cực đại</h3>
+                <p class="stage-desc">Mặt Trăng tiếp tục che khuất Mặt Trời, diện tích bị che khuất tăng dần.</p>
+              </article>
+
+              <div class="stage-arrow" aria-hidden="true">→</div>
+
+              <article class="stage-col" data-stage="2">
+                <div class="stage-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="54" height="54">
+                    <circle cx="40" cy="40" r="28" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5"/>
+                    <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(242,185,59,0.78)" stroke-width="2"/>
+                    <circle cx="40" cy="40" r="22" fill="#05070c"/>
+                  </svg>
+                </div>
+                <div class="stage-num">GIAI ĐOẠN 3</div>
+                <h3 class="stage-title">Pha cực đại</h3>
+                <p class="stage-desc">Toàn phần: Mặt Trời bị che khuất hoàn toàn với người quan sát ở vùng trung tâm.</p>
+                <p class="stage-desc-gold">Hình khuyên: vẫn còn một vòng sáng bao quanh Mặt Trăng.</p>
+              </article>
+
+              <div class="stage-arrow" aria-hidden="true">→</div>
+
+              <article class="stage-col" data-stage="3">
+                <div class="stage-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 80 80" width="54" height="54">
+                    <circle cx="42" cy="40" r="24" fill="#F2B93B"/>
+                    <circle cx="24" cy="40" r="23" fill="#05070c"/>
+                  </svg>
+                </div>
+                <div class="stage-num">GIAI ĐOẠN 4</div>
+                <h3 class="stage-title">Kết thúc</h3>
+                <p class="stage-desc">Mặt Trăng dần rời khỏi Mặt Trời, phần sáng được khôi phục và nhật thực kết thúc.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: KHOẢNH KHẮC BẦU TRỜI ĐỔI MÀU ==================== -->
+        <section class="slide" data-slide="8" data-section="Phần II – Khoảnh khắc toàn phần" data-title="Nhật thực toàn phần – Khoảnh khắc bầu trời đổi màu">
+          <div class="slide-inner slide-9-layout">
+            <div class="s9-content-col">
+              <h2 class="slide-heading s9-heading reveal">
+                NHẬT THỰC TOÀN PHẦN –<br />KHOẢNH KHẮC BẦU TRỜI ĐỔI MÀU
+              </h2>
+              <p class="s9-subtitle reveal">
+                Một hiện tượng thiên văn kỳ thú được tạo nên từ sự sắp xếp của ba thiên thể.
+              </p>
+              <ul class="clean-list s9-list reveal">
+                <li>Mặt Trời bị đĩa Mặt Trăng che khuất hoàn toàn</li>
+                <li>Bầu trời tối gần như ban đêm, có thể thấy các vì sao</li>
+                <li>Vành nhật hoa (corona) hiện ra quanh đĩa Mặt Trời bị che</li>
+                <li>Dịp tốt để nghiên cứu vành nhật hoa, thành phần rất khó quan sát lúc bình thường</li>
+              </ul>
+              <div class="inline-controls reveal">
+                <button class="ctrl-btn" id="s9-btn-diamond">Hiệu ứng Nhẫn Kim Cương</button>
+              </div>
+            </div>
+            <div class="s9-corona-spacer" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: LỜI CẢM ƠN ==================== -->
+        <section class="slide" data-slide="9" data-section="Lời cảm ơn" data-title="Cảm ơn thầy cô và các bạn">
+          <div class="slide-inner slide-10-layout">
+            <div class="thanks-block">
+              <div class="editorial-eyebrow reveal">CHUYÊN ĐỀ VẬT LÍ 10 · NHÓM 3</div>
+              <h2 class="thanks-title reveal">
+                CẢM ƠN THẦY CÔ<br />
+                VÀ CÁC BẠN ĐÃ LẮNG NGHE
+              </h2>
+              <div class="thanks-rule reveal" aria-hidden="true"></div>
+              <p class="thanks-subtitle reveal">
+                Bài 6: Nhật thực, Nguyệt thực, Thủy triều
+              </p>
+              <p class="thanks-note reveal">
+                Nhóm 3 rất mong nhận được những câu hỏi và góp ý từ thầy cô và các bạn.
+              </p>
+              <div class="inline-controls thanks-actions reveal">
+                <button class="ctrl-btn" id="s10-btn-restart">Quay về trang bìa</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Minimal Quiet Top Presentation Chrome (outside 1920x1080 stage) -->
+    <header class="deck-top-chrome">
+      <div class="chrome-left">
+        <span class="folio-num" id="folio-num">01 / 10</span>
+        <span class="folio-sep">·</span>
+        <span class="folio-sec" id="hud-section-label">Trang bìa</span>
+      </div>
+
+      <div class="chrome-right">
+        <button class="chrome-btn icon-only" id="btn-reset-cam" title="Đặt lại góc nhìn 3D (Phím R)" aria-label="Đặt lại góc nhìn 3D">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+        </button>
+
+        <!-- Minimal Music Toggle & Volume Popover -->
+        <div class="music-widget" id="music-widget">
+          <button class="chrome-btn music-toggle" id="btn-music-toggle" aria-pressed="false" title="Bật / Tắt nhạc nền không gian (Phím M)">
+            <span class="music-icon-wrap" aria-hidden="true">
+              <svg class="icon-sound-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="22" y1="9" x2="16" y2="15"></line>
+                <line x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+            <span id="music-label">Nhạc nền</span>
+          </button>
+
+          <div class="music-popover" id="music-popover">
+            <div class="popover-row">
+              <span class="popover-title">Âm lượng</span>
+              <span class="popover-val" id="volume-pct">55%</span>
+            </div>
+            <input type="range" id="music-volume" min="0" max="100" value="55" aria-label="Âm lượng nhạc nền" />
+            <div class="popover-modes">
+              <button class="mode-pill active" data-mood="cosmos">Không gian sâu</button>
+              <button class="mode-pill" data-mood="eclipse">Nhật thực</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="chrome-btn icon-only" id="btn-overview" title="Mục lục slide (Phím G)" aria-label="Mục lục slide">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </button>
+
+        <button class="chrome-btn icon-only" id="btn-fullscreen" title="Toàn màn hình (Phím F)" aria-label="Toàn màn hình">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal Quiet Bottom Navigation Bar (outside 1920x1080 stage) -->
+    <nav class="deck-bottom-chrome" aria-label="Điều hướng thuyết trình">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="bottom-nav-inner">
+        <span class="drag-whisper" id="drag-whisper">Kéo chuột xoay mô hình 3D</span>
+        <div class="nav-cluster">
+          <button class="nav-arrow" id="btn-prev" title="Slide trước (←)" aria-label="Slide trước">‹ Trước</button>
+          <div class="slide-ticks" id="slide-dots" role="tablist" aria-label="Chọn slide"></div>
+          <button class="nav-arrow" id="btn-next" title="Slide tiếp (→ hoặc Space)" aria-label="Slide tiếp">Tiếp ›</button>
+        </div>
+        <span class="nav-spacer" aria-hidden="true"></span>
+      </div>
+    </nav>
+
+    <!-- Clean Slide Overview Modal -->
+    <div class="overview-modal" id="overview-modal" aria-hidden="true">
+      <div class="overview-backdrop" id="overview-backdrop"></div>
+      <div class="overview-panel">
+        <div class="overview-header">
+          <h3>Mục lục bài thuyết trình · 10 Slide</h3>
+          <button class="chrome-btn icon-only" id="btn-close-overview" aria-label="Đóng mục lục">✕</button>
+        </div>
+        <div class="overview-grid" id="overview-grid"></div>
+        <div class="overview-shortcuts">
+          <span><kbd>←</kbd><kbd>→</kbd> Chuyển slide</span>
+          <span><kbd>Space</kbd> Tiếp theo</span>
+          <span><kbd>M</kbd> Bật/Tắt nhạc</span>
+          <span><kbd>F</kbd> Toàn màn hình</span>
+          <span><kbd>R</kbd> Đặt lại 3D</span>
+          <span><kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> Nhảy nhanh</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/textures.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+/* ==========================================================================
+   PRESENTATION DECK CONTROLLER & INTERACTIVE SLIDE WIRING
+   Orchestrates staggered .visible reveals, keyboard shortcuts, quiet chrome,
+   music controls, Slide 3 close-up layout switching, Slide 5 node modes,
+   Slide 6 eclipse sweep, Slide 8 transit scrubber, and Slide 9 diamond ring.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var totalSlides = slides.length;
+  var current = 0;
+
+  // Outer Chrome DOM
+  var folioNum = document.getElementById('folio-num');
+  var hudSectionLabel = document.getElementById('hud-section-label');
+  var dragWhisper = document.getElementById('drag-whisper');
+  var progressFill = document.getElementById('progress-fill');
+  var btnPrev = document.getElementById('btn-prev');
+  var btnNext = document.getElementById('btn-next');
+  var slideDotsWrap = document.getElementById('slide-dots');
+
+  // Overview Modal
+  var overviewModal = document.getElementById('overview-modal');
+  var overviewGrid = document.getElementById('overview-grid');
+  var btnOverview = document.getElementById('btn-overview');
+  var btnCloseOverview = document.getElementById('btn-close-overview');
+  var overviewBackdrop = document.getElementById('overview-backdrop');
+
+  // Music UI
+  var btnMusicToggle = document.getElementById('btn-music-toggle');
+  var musicLabel = document.getElementById('music-label');
+  var volumeSlider = document.getElementById('music-volume');
+  var volumePct = document.getElementById('volume-pct');
+  var moodBtns = document.querySelectorAll('.mode-pill');
+
+  var dotButtons = [];
+  var overviewItems = [];
+
+  slides.forEach(function (slideEl, idx) {
+    var title = slideEl.getAttribute('data-title') || ('Slide ' + (idx + 1));
+    var sec = slideEl.getAttribute('data-section') || '';
+
+    var dot = document.createElement('button');
+    dot.className = 'slide-dot' + (idx === 0 ? ' active' : '');
+    dot.title = (idx + 1) + '. ' + title;
+    dot.setAttribute('aria-label', 'Slide ' + (idx + 1) + ': ' + title);
+    dot.addEventListener('click', function () { goToSlide(idx); });
+    slideDotsWrap.appendChild(dot);
+    dotButtons.push(dot);
+
+    var card = document.createElement('button');
+    card.className = 'overview-item' + (idx === 0 ? ' active' : '');
+    card.innerHTML =
+      '<div class="ov-num">' + String(idx + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0') + '</div>' +
+      '<div class="ov-title">' + title + '</div>' +
+      '<div class="ov-sec">' + sec + '</div>';
+    card.addEventListener('click', function () {
+      goToSlide(idx);
+      closeOverview();
+    });
+    overviewGrid.appendChild(card);
+    overviewItems.push(card);
+  });
+
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+    var changed = index !== current;
+    current = index;
+
+    for (var i = 0; i < totalSlides; i++) {
+      var isActive = (i === current);
+      slides[i].classList.toggle('active', isActive);
+      slides[i].classList.remove('visible');
+      dotButtons[i].classList.toggle('active', isActive);
+      overviewItems[i].classList.toggle('active', isActive);
+    }
+
+    // Trigger staggered .reveal animation cleanly on next frame
+    requestAnimationFrame(function () {
+      slides[current].classList.add('visible');
+    });
+
+    document.body.className = 'slide-mode-' + current;
+
+    var secName = slides[current].getAttribute('data-section') || '';
+    folioNum.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+    hudSectionLabel.textContent = secName;
+    progressFill.style.width = (((current + 1) / totalSlides) * 100).toFixed(2) + '%';
+
+    btnPrev.disabled = (current === 0);
+    btnNext.disabled = (current === totalSlides - 1);
+
+    var draggableSlide = (current === 0 || current === 1 || current === 2 || current === 3 || current === 4 || current === 5 || current === 8 || current === 9);
+    if (dragWhisper) dragWhisper.style.opacity = draggableSlide ? '0.85' : '0';
+
+    if (global.CosmicScenes) {
+      global.CosmicScenes.setSlide(current);
+    }
+
+    if (changed && global.CosmicAudio) {
+      global.CosmicAudio.playSlideChime();
+    }
+  }
+
+  btnPrev.addEventListener('click', function () { goToSlide(current - 1); });
+  btnNext.addEventListener('click', function () { goToSlide(current + 1); });
+
+  var btnResetCam = document.getElementById('btn-reset-cam');
+  if (btnResetCam) {
+    btnResetCam.addEventListener('click', function () {
+      if (global.CosmicScenes) global.CosmicScenes.resetCamera();
+    });
+  }
+
+  // Fullscreen
+  var btnFullscreen = document.getElementById('btn-fullscreen');
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () {});
+      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+
+  // Overview Modal
+  function openOverview() {
+    overviewModal.classList.add('open');
+    overviewModal.setAttribute('aria-hidden', 'false');
+  }
+  function closeOverview() {
+    overviewModal.classList.remove('open');
+    overviewModal.setAttribute('aria-hidden', 'true');
+  }
+  btnOverview.addEventListener('click', function () {
+    if (overviewModal.classList.contains('open')) closeOverview();
+    else openOverview();
+  });
+  btnCloseOverview.addEventListener('click', closeOverview);
+  overviewBackdrop.addEventListener('click', closeOverview);
+
+  /* ---------------- MUSIC CONTROLS ---------------- */
+  function syncMusicUI(playing) {
+    btnMusicToggle.classList.toggle('playing', playing);
+    btnMusicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    musicLabel.textContent = playing ? 'Đang phát' : 'Nhạc nền';
+  }
+
+  function handleMusicToggle() {
+    if (!global.CosmicAudio) return;
+    syncMusicUI(global.CosmicAudio.toggle());
+  }
+
+  btnMusicToggle.addEventListener('click', handleMusicToggle);
+
+  volumeSlider.addEventListener('input', function () {
+    var val = parseInt(this.value, 10);
+    volumePct.textContent = val + '%';
+    if (global.CosmicAudio) global.CosmicAudio.setVolume(val);
+  });
+
+  moodBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mood = btn.getAttribute('data-mood');
+      moodBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      if (global.CosmicAudio) global.CosmicAudio.setMood(mood);
+    });
+  });
+
+  /* ---------------- PER-SLIDE 3D INTERACTIVE CONTROLS ---------------- */
+  var S = global.CosmicScenes ? global.CosmicScenes.state : null;
+
+  // Slide 2: Gravity link & Pause
+  var s2GravBtn = document.getElementById('s2-toggle-gravity');
+  var s2PauseBtn = document.getElementById('s2-toggle-pause');
+  if (s2GravBtn && S) {
+    s2GravBtn.addEventListener('click', function () {
+      S.s2Gravity = !S.s2Gravity;
+      s2GravBtn.classList.toggle('active', S.s2Gravity);
+    });
+  }
+  if (s2PauseBtn && S) {
+    s2PauseBtn.addEventListener('click', function () {
+      S.s2Paused = !S.s2Paused;
+      s2PauseBtn.classList.toggle('active', S.s2Paused);
+      s2PauseBtn.textContent = S.s2Paused ? 'Tiếp tục' : 'Tạm dừng';
+    });
+  }
+
+  // Slide 3: Zero-Occlusion Focus Modes (Toàn cảnh / Cận cảnh Trái Đất / Cận cảnh Mặt Trăng)
+  var s3FocusBtns = document.querySelectorAll('[data-s3-focus]');
+  var s3Layout = document.getElementById('slide-3-layout');
+  s3FocusBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!S) return;
+      var mode = btn.getAttribute('data-s3-focus');
+      S.s3Focus = mode;
+      s3FocusBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      if (s3Layout) {
+        s3Layout.classList.remove('focus-earth', 'focus-moon');
+        if (mode === 'earth') s3Layout.classList.add('focus-earth');
+        else if (mode === 'moon') s3Layout.classList.add('focus-moon');
+      }
+      if (global.CosmicScenes) global.CosmicScenes.resetCamera();
+    });
+  });
+
+  // Slide 4: Speed toggle
+  var s4SpeedBtns = document.querySelectorAll('[data-s4-speed]');
+  s4SpeedBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!S) return;
+      S.s4Speed = parseFloat(btn.getAttribute('data-s4-speed'));
+      s4SpeedBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+    });
+  });
+
+  // Slide 5: Node & Phase alignment modes + 5° true angle toggle
+  var s5ModeBtns = document.querySelectorAll('[data-s5-mode]');
+  var s5AngleBtn = document.getElementById('s5-btn-angle');
+  s5ModeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!global.CosmicScenes) return;
+      var mode = btn.getAttribute('data-s5-mode');
+      s5ModeBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      global.CosmicScenes.setSlide5Mode(mode);
+    });
+  });
+  if (s5AngleBtn && S) {
+    s5AngleBtn.addEventListener('click', function () {
+      S.s5TrueAngle = !S.s5TrueAngle;
+      s5AngleBtn.classList.toggle('active', S.s5TrueAngle);
+      s5AngleBtn.textContent = S.s5TrueAngle ? 'Đang hiển thị góc 5° thực tế' : 'Chuyển sang góc thực tế 5°';
+    });
+  }
+
+  // Slide 6: Shadow sweep slider & toggles
+  var s6Slider = document.getElementById('s6-sweep-slider');
+  var s6AutoBtn = document.getElementById('s6-btn-auto');
+  var s6RaysBtn = document.getElementById('s6-btn-rays');
+  if (s6Slider && S) {
+    s6Slider.addEventListener('input', function () {
+      S.s6Auto = false;
+      if (s6AutoBtn) s6AutoBtn.classList.remove('active');
+      S.s6Sweep = parseInt(this.value, 10) / 100;
+    });
+  }
+  if (s6AutoBtn && S) {
+    s6AutoBtn.addEventListener('click', function () {
+      S.s6Auto = !S.s6Auto;
+      s6AutoBtn.classList.toggle('active', S.s6Auto);
+    });
+  }
+  if (s6RaysBtn && S) {
+    s6RaysBtn.addEventListener('click', function () {
+      S.s6ShowRays = !S.s6ShowRays;
+      s6RaysBtn.classList.toggle('active', S.s6ShowRays);
+    });
+  }
+
+  // Slide 7: Focus hovered/clicked eclipse columns
+  var s7Cols = document.querySelectorAll('.eclipse-col');
+  s7Cols.forEach(function (col) {
+    var type = col.getAttribute('data-eclipse-type');
+    col.addEventListener('mouseenter', function () { if (S) S.s7Focus = type; });
+    col.addEventListener('mouseleave', function () { if (S) S.s7Focus = null; });
+    col.addEventListener('click', function () {
+      var already = col.classList.contains('focused');
+      s7Cols.forEach(function (c) { c.classList.remove('focused'); });
+      if (!already) {
+        col.classList.add('focused');
+        if (S) S.s7Focus = type;
+      } else if (S) {
+        S.s7Focus = null;
+      }
+    });
+  });
+
+  // Slide 8: Live Transit Mode, Scrubber, & 4-Stage Columns
+  var s8ModeTotal = document.getElementById('s8-mode-total');
+  var s8ModeAnnular = document.getElementById('s8-mode-annular');
+  var s8PlayBtn = document.getElementById('s8-btn-play');
+  var s8Progress = document.getElementById('s8-progress');
+  var s8Readout = document.getElementById('s8-stage-readout');
+  var s8Cols = document.querySelectorAll('.stage-col');
+
+  var stageNames = [
+    'Giai đoạn 1 · Bắt đầu',
+    'Giai đoạn 2 · Tiến đến cực đại',
+    'Giai đoạn 3 · Pha cực đại',
+    'Giai đoạn 4 · Kết thúc'
+  ];
+  var stageTargets = [0.18, 0.34, 0.50, 0.72];
+
+  function updateStageUI(p) {
+    var idx = 0;
+    if (p < 0.27) idx = 0;
+    else if (p < 0.43) idx = 1;
+    else if (p < 0.57) idx = 2;
+    else idx = 3;
+
+    s8Cols.forEach(function (c, i) { c.classList.toggle('active', i === idx); });
+    if (s8Readout) s8Readout.textContent = stageNames[idx];
+    if (s8Progress) s8Progress.value = Math.round(p * 1000);
+  }
+
+  global.onSlide8Progress = updateStageUI;
+
+  if (s8ModeTotal && s8ModeAnnular && S) {
+    s8ModeTotal.addEventListener('click', function () {
+      S.s8Mode = 'total';
+      s8ModeTotal.classList.add('active');
+      s8ModeAnnular.classList.remove('active');
+    });
+    s8ModeAnnular.addEventListener('click', function () {
+      S.s8Mode = 'annular';
+      s8ModeAnnular.classList.add('active');
+      s8ModeTotal.classList.remove('active');
+    });
+  }
+
+  if (s8PlayBtn && S) {
+    s8PlayBtn.addEventListener('click', function () {
+      S.s8Playing = !S.s8Playing;
+      s8PlayBtn.textContent = S.s8Playing ? 'Tạm dừng' : 'Phát tiếp';
+      s8PlayBtn.classList.toggle('active', !S.s8Playing);
+    });
+  }
+
+  if (s8Progress && S) {
+    s8Progress.addEventListener('input', function () {
+      S.s8Playing = false;
+      if (s8PlayBtn) { s8PlayBtn.textContent = 'Phát tiếp'; s8PlayBtn.classList.add('active'); }
+      S.s8Progress = parseInt(this.value, 10) / 1000;
+      updateStageUI(S.s8Progress);
+    });
+  }
+
+  s8Cols.forEach(function (col, idx) {
+    col.addEventListener('click', function () {
+      if (!S) return;
+      S.s8Playing = false;
+      if (s8PlayBtn) { s8PlayBtn.textContent = 'Phát tiếp'; s8PlayBtn.classList.add('active'); }
+      S.s8Progress = stageTargets[idx];
+      updateStageUI(S.s8Progress);
+    });
+  });
+
+  // Slide 9: Diamond Ring & Slide 10: Restart
+  var s9DiamondBtn = document.getElementById('s9-btn-diamond');
+  var s10RestartBtn = document.getElementById('s10-btn-restart');
+  if (s9DiamondBtn) {
+    s9DiamondBtn.addEventListener('click', function () {
+      if (global.CosmicScenes) global.CosmicScenes.triggerDiamondRing();
+    });
+  }
+  if (s10RestartBtn) {
+    s10RestartBtn.addEventListener('click', function () { goToSlide(0); });
+  }
+
+  /* ---------------- KEYBOARD SHORTCUTS ---------------- */
+  window.addEventListener('keydown', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+    if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
+      closeOverview();
+      return;
+    }
+
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+      case 'PageDown':
+      case ' ':
+        e.preventDefault();
+        goToSlide(current + 1);
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+      case 'PageUp':
+        e.preventDefault();
+        goToSlide(current - 1);
+        break;
+      case 'Home':
+        e.preventDefault();
+        goToSlide(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
+        break;
+      case 'm':
+      case 'M':
+        handleMusicToggle();
+        break;
+      case 'f':
+      case 'F':
+        toggleFullscreen();
+        break;
+      case 'r':
+      case 'R':
+        if (global.CosmicScenes) global.CosmicScenes.resetCamera();
+        break;
+      case 'g':
+      case 'G':
+        if (overviewModal.classList.contains('open')) closeOverview();
+        else openOverview();
+        break;
+      default:
+        if (e.key >= '1' && e.key <= '9') {
+          var target = parseInt(e.key, 10) - 1;
+          if (target < totalSlides) goToSlide(target);
+        } else if (e.key === '0' && totalSlides >= 10) {
+          goToSlide(9);
+        }
+        break;
+    }
+  });
+
+  // Initialize deck cleanly on Slide 1
+  goToSlide(0);
+})(window);
