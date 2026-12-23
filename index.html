@@ -265,50 +265,71 @@
 
         <!-- ==================== SLIDE 7: NHẬT THỰC CÓ NHỮNG DẠNG NÀO? ==================== -->
         <section class="slide" data-slide="6" data-section="Phần II – Các dạng nhật thực" data-title="Nhật thực có những dạng nào?">
-          <div class="slide-inner slide-7-layout">
+          <div class="slide-inner slide-7-layout" id="slide-7-layout">
             <header class="slide-header reveal">
               <h2 class="slide-heading">NHẬT THỰC CÓ NHỮNG DẠNG NÀO?</h2>
+              <div class="seg-group" role="group" aria-label="Phóng to từng dạng nhật thực">
+                <button class="seg-btn active" data-s7-spot="all">Xem cả 3</button>
+                <button class="seg-btn" data-s7-spot="total">Toàn phần</button>
+                <button class="seg-btn" data-s7-spot="annular">Hình khuyên</button>
+                <button class="seg-btn" data-s7-spot="partial">Một phần</button>
+              </div>
             </header>
 
             <div class="s7-columns reveal">
               <!-- Column 1: Toàn phần -->
-              <article class="eclipse-col type-total" data-eclipse-type="total">
+              <article class="eclipse-col type-total" data-eclipse-type="total" title="Nhấn để phóng to nội dung">
                 <div class="eclipse-3d-frame" id="viewport-s7-total"></div>
-                <div class="eclipse-rule rule-gold"></div>
                 <div class="eclipse-col-body">
+                  <div class="eclipse-rule rule-gold"></div>
                   <h3 class="gold-text">NHẬT THỰC TOÀN PHẦN</h3>
-                  <ul class="clean-list compact">
+                  <ul class="clean-list">
                     <li>Đĩa tối của Mặt Trăng che khuất hoàn toàn Mặt Trời</li>
                     <li>Người quan sát nằm trong vùng bóng tối của Mặt Trăng</li>
                   </ul>
+                  <div class="spot-nav-row">
+                    <button class="ctrl-btn" data-s7-nav="prev">‹ Dạng trước</button>
+                    <button class="ctrl-btn" data-s7-nav="next">Dạng tiếp ›</button>
+                    <button class="ctrl-btn" data-s7-spot="all">Xem cả 3 dạng</button>
+                  </div>
                 </div>
               </article>
 
               <!-- Column 2: Hình khuyên -->
-              <article class="eclipse-col type-annular" data-eclipse-type="annular">
+              <article class="eclipse-col type-annular" data-eclipse-type="annular" title="Nhấn để phóng to nội dung">
                 <div class="eclipse-3d-frame" id="viewport-s7-annular"></div>
-                <div class="eclipse-rule rule-ice"></div>
                 <div class="eclipse-col-body">
+                  <div class="eclipse-rule rule-ice"></div>
                   <h3 class="ice-text">NHẬT THỰC HÌNH KHUYÊN</h3>
-                  <ul class="clean-list compact">
+                  <ul class="clean-list">
                     <li>Mặt Trời, Mặt Trăng, Trái Đất thẳng hàng nhưng Mặt Trăng không che khuất hoàn toàn Mặt Trời</li>
                     <li>Mặt Trời hiện như vòng sáng bao quanh đĩa Mặt Trăng</li>
                     <li>Thường xảy ra khi Mặt Trăng ở xa Trái Đất</li>
                   </ul>
+                  <div class="spot-nav-row">
+                    <button class="ctrl-btn" data-s7-nav="prev">‹ Dạng trước</button>
+                    <button class="ctrl-btn" data-s7-nav="next">Dạng tiếp ›</button>
+                    <button class="ctrl-btn" data-s7-spot="all">Xem cả 3 dạng</button>
+                  </div>
                 </div>
               </article>
 
               <!-- Column 3: Một phần -->
-              <article class="eclipse-col type-partial" data-eclipse-type="partial">
+              <article class="eclipse-col type-partial" data-eclipse-type="partial" title="Nhấn để phóng to nội dung">
                 <div class="eclipse-3d-frame" id="viewport-s7-partial"></div>
-                <div class="eclipse-rule rule-silver"></div>
                 <div class="eclipse-col-body">
+                  <div class="eclipse-rule rule-silver"></div>
                   <h3 class="silver-text">NHẬT THỰC MỘT PHẦN</h3>
-                  <ul class="clean-list compact">
+                  <ul class="clean-list">
                     <li>Ba thiên thể không hoàn toàn thẳng hàng</li>
                     <li>Mặt Trăng chỉ che khuất một phần Mặt Trời</li>
                     <li>Thường quan sát được ngoài đường đi của nhật thực trung tâm</li>
                   </ul>
+                  <div class="spot-nav-row">
+                    <button class="ctrl-btn" data-s7-nav="prev">‹ Dạng trước</button>
+                    <button class="ctrl-btn" data-s7-nav="next">Dạng tiếp ›</button>
+                    <button class="ctrl-btn" data-s7-spot="all">Xem cả 3 dạng</button>
+                  </div>
                 </div>
               </article>
             </div>
@@ -317,13 +338,22 @@
 
         <!-- ==================== SLIDE 8: NHẬT THỰC DIỄN RA NHƯ THẾ NÀO? ==================== -->
         <section class="slide" data-slide="7" data-section="Phần II – Diễn biến nhật thực" data-title="Nhật thực diễn ra như thế nào?">
-          <div class="slide-inner slide-8-layout">
+          <div class="slide-inner slide-8-layout" id="slide-8-layout">
             <header class="slide-header reveal">
-              <h2 class="slide-heading">NHẬT THỰC DIỄN RA NHƯ THẾ NÀO?</h2>
-              <div class="seg-group" role="group" aria-label="Chế độ diễn biến nhật thực">
-                <button class="seg-btn active" id="s8-mode-total">Toàn phần</button>
-                <button class="seg-btn" id="s8-mode-annular">Hình khuyên</button>
-                <button class="seg-btn" id="s8-btn-play">Tạm dừng</button>
+              <h2 class="slide-heading s8-heading">NHẬT THỰC DIỄN RA NHƯ THẾ NÀO?</h2>
+              <div class="s8-header-tools">
+                <div class="seg-group" role="group" aria-label="Chọn giai đoạn chính">
+                  <button class="seg-btn active" data-s8-spot="all">Cả 4</button>
+                  <button class="seg-btn" data-s8-spot="0">1. Bắt đầu</button>
+                  <button class="seg-btn" data-s8-spot="1">2. Tiến cực đại</button>
+                  <button class="seg-btn" data-s8-spot="2">3. Cực đại</button>
+                  <button class="seg-btn" data-s8-spot="3">4. Kết thúc</button>
+                </div>
+                <div class="seg-group" role="group" aria-label="Chế độ diễn biến nhật thực">
+                  <button class="seg-btn active" id="s8-mode-total">Toàn phần</button>
+                  <button class="seg-btn" id="s8-mode-annular">Hình khuyên</button>
+                  <button class="seg-btn" id="s8-btn-play">Tạm dừng</button>
+                </div>
               </div>
             </header>
 
@@ -337,63 +367,78 @@
               </div>
             </div>
 
-            <!-- 4 Chronological Stages (scientifically accurate Stage 1 wording!) -->
-            <div class="s8-stages-row reveal">
-              <article class="stage-col active" data-stage="0">
+            <!-- 4 Chronological Stages (click any stage to promote it into a giant Spotlight card!) -->
+            <div class="s8-stages-row reveal" id="s8-stages-row">
+              <article class="stage-col active" data-stage="0" title="Nhấn để phóng to Giai đoạn 1">
                 <div class="stage-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" width="54" height="54">
+                  <svg viewBox="0 0 80 80" width="58" height="58">
                     <circle cx="38" cy="40" r="24" fill="#F2B93B"/>
                     <circle cx="58" cy="40" r="23" fill="#05070c"/>
                   </svg>
                 </div>
-                <div class="stage-num">GIAI ĐOẠN 1</div>
-                <h3 class="stage-title">Bắt đầu</h3>
-                <p class="stage-desc">Đĩa Mặt Trăng bắt đầu che khuất Mặt Trời nhìn từ Trái Đất, từ rìa phải và phần bị che lớn dần.</p>
+                <div class="stage-text-wrap">
+                  <div class="stage-num">GIAI ĐOẠN 1</div>
+                  <h3 class="stage-title">Bắt đầu</h3>
+                  <p class="stage-desc">Đĩa Mặt Trăng bắt đầu che khuất Mặt Trời nhìn từ Trái Đất, từ rìa phải và phần bị che lớn dần.</p>
+                </div>
               </article>
 
               <div class="stage-arrow" aria-hidden="true">→</div>
 
-              <article class="stage-col" data-stage="1">
+              <article class="stage-col" data-stage="1" title="Nhấn để phóng to Giai đoạn 2">
                 <div class="stage-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" width="54" height="54">
+                  <svg viewBox="0 0 80 80" width="58" height="58">
                     <circle cx="38" cy="40" r="24" fill="#F2B93B"/>
                     <circle cx="48" cy="40" r="23" fill="#05070c"/>
                   </svg>
                 </div>
-                <div class="stage-num">GIAI ĐOẠN 2</div>
-                <h3 class="stage-title">Tiến đến cực đại</h3>
-                <p class="stage-desc">Mặt Trăng tiếp tục che khuất Mặt Trời, diện tích bị che khuất tăng dần.</p>
+                <div class="stage-text-wrap">
+                  <div class="stage-num">GIAI ĐOẠN 2</div>
+                  <h3 class="stage-title">Tiến đến cực đại</h3>
+                  <p class="stage-desc">Mặt Trăng tiếp tục che khuất Mặt Trời, diện tích bị che khuất tăng dần.</p>
+                </div>
               </article>
 
               <div class="stage-arrow" aria-hidden="true">→</div>
 
-              <article class="stage-col" data-stage="2">
+              <article class="stage-col" data-stage="2" title="Nhấn để phóng to Giai đoạn 3">
                 <div class="stage-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" width="54" height="54">
+                  <svg viewBox="0 0 80 80" width="58" height="58">
                     <circle cx="40" cy="40" r="28" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="5"/>
                     <circle cx="40" cy="40" r="24" fill="none" stroke="rgba(242,185,59,0.78)" stroke-width="2"/>
                     <circle cx="40" cy="40" r="22" fill="#05070c"/>
                   </svg>
                 </div>
-                <div class="stage-num">GIAI ĐOẠN 3</div>
-                <h3 class="stage-title">Pha cực đại</h3>
-                <p class="stage-desc">Toàn phần: Mặt Trời bị che khuất hoàn toàn với người quan sát ở vùng trung tâm.</p>
-                <p class="stage-desc-gold">Hình khuyên: vẫn còn một vòng sáng bao quanh Mặt Trăng.</p>
+                <div class="stage-text-wrap">
+                  <div class="stage-num">GIAI ĐOẠN 3</div>
+                  <h3 class="stage-title">Pha cực đại</h3>
+                  <p class="stage-desc">Toàn phần: Mặt Trời bị che khuất hoàn toàn với người quan sát ở vùng trung tâm.</p>
+                  <p class="stage-desc-gold">Hình khuyên: vẫn còn một vòng sáng bao quanh Mặt Trăng.</p>
+                </div>
               </article>
 
               <div class="stage-arrow" aria-hidden="true">→</div>
 
-              <article class="stage-col" data-stage="3">
+              <article class="stage-col" data-stage="3" title="Nhấn để phóng to Giai đoạn 4">
                 <div class="stage-glyph" aria-hidden="true">
-                  <svg viewBox="0 0 80 80" width="54" height="54">
+                  <svg viewBox="0 0 80 80" width="58" height="58">
                     <circle cx="42" cy="40" r="24" fill="#F2B93B"/>
                     <circle cx="24" cy="40" r="23" fill="#05070c"/>
                   </svg>
                 </div>
-                <div class="stage-num">GIAI ĐOẠN 4</div>
-                <h3 class="stage-title">Kết thúc</h3>
-                <p class="stage-desc">Mặt Trăng dần rời khỏi Mặt Trời, phần sáng được khôi phục và nhật thực kết thúc.</p>
+                <div class="stage-text-wrap">
+                  <div class="stage-num">GIAI ĐOẠN 4</div>
+                  <h3 class="stage-title">Kết thúc</h3>
+                  <p class="stage-desc">Mặt Trăng dần rời khỏi Mặt Trời, phần sáng được khôi phục và nhật thực kết thúc.</p>
+                </div>
               </article>
+            </div>
+
+            <!-- Spotlight Stage Navigation Bar (shown only when a single stage is promoted to main card) -->
+            <div class="s8-spot-nav" id="s8-spot-nav">
+              <button class="ctrl-btn" id="s8-spot-prev">‹ Giai đoạn trước</button>
+              <button class="ctrl-btn" id="s8-spot-next">Giai đoạn tiếp ›</button>
+              <button class="ctrl-btn" data-s8-spot="all">Xem cả 4 giai đoạn</button>
             </div>
           </div>
         </section>

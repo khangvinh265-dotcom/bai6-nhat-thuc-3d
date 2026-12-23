@@ -148,13 +148,13 @@ body.slide-mode-9 #sun-flare-overlay {
 .proj-label {
   position: absolute;
   transform: translate(-50%, -50%);
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 4px;
-  background: rgba(6, 9, 16, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #f0f3f8;
+  background: rgba(6, 9, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f6fa;
   font-family: var(--font-body);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 500;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -177,23 +177,24 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .proj-label.label-clean {
-  background: rgba(4, 6, 11, 0.56);
+  background: rgba(4, 6, 11, 0.62);
   border: none;
   border-radius: 4px;
-  padding: 4px 10px;
-  font-size: 22px;
-  font-weight: 500;
-  color: #f4f6fa;
+  padding: 5px 12px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #f6f8fb;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
 }
 
 .proj-label.label-muted {
-  background: transparent;
+  background: rgba(4, 6, 11, 0.48);
   border: none;
-  padding: 2px 4px;
-  font-size: 20px;
-  font-weight: 400;
-  color: var(--ink-secondary);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 23px;
+  font-weight: 500;
+  color: #cdd5e2;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
 }
 
@@ -263,6 +264,7 @@ body.slide-mode-9 #sun-flare-overlay {
 .eclipse-col,
 .s8-scrubber-bar,
 .stage-col,
+.s8-spot-nav,
 .s9-content-col,
 .thanks-block {
   pointer-events: auto;
@@ -305,15 +307,15 @@ body.slide-mode-9 #sun-flare-overlay {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 14px;
 }
 
 .clean-list li {
   position: relative;
-  padding-left: 22px;
-  font-size: 22px;
-  line-height: 1.52;
-  color: #e2e7f0;
+  padding-left: 24px;
+  font-size: 26px;
+  line-height: 1.48;
+  color: #e6ebf4;
   font-weight: 400;
 }
 
@@ -332,11 +334,11 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .clean-list.compact {
-  gap: 10px;
+  gap: 12px;
 }
 .clean-list.compact li {
-  font-size: 20px;
-  line-height: 1.48;
+  font-size: 23px;
+  line-height: 1.46;
 }
 
 /* Understated Architectural Segmented Tabs & Hairline Buttons (Anti-AI-Slop) */
@@ -500,9 +502,9 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .big-question {
   font-family: var(--font-display);
-  font-size: 46px;
+  font-size: 50px;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.36;
   color: #f6f8fb;
   margin-bottom: 40px;
 }
@@ -523,8 +525,8 @@ body.slide-mode-9 #sun-flare-overlay {
   left: 0;
   right: 0;
   margin: 0 auto;
-  width: 540px;
-  top: 248px;
+  width: 560px;
+  top: 235px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -534,7 +536,7 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .distance-number {
   font-family: var(--font-mono);
-  font-size: 46px;
+  font-size: 50px;
   font-weight: 600;
   color: var(--gold);
   letter-spacing: -0.01em;
@@ -561,16 +563,16 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .distance-caption {
-  font-size: 19px;
+  font-size: 22px;
   color: var(--ink-secondary);
 }
 
 /* Two Editorial Info Columns positioned cleanly below 3D planets in 'Toàn cảnh' */
 .s3-info-col {
   position: absolute;
-  width: 816px;
-  top: 590px;
-  padding: 26px 32px;
+  width: 820px;
+  top: 546px;
+  padding: 24px 30px;
   border-top: 1px solid var(--hairline-strong);
   background: var(--bg-matte);
   border-radius: 6px;
@@ -629,13 +631,24 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .slide.visible .slide-3-layout.focus-earth .col-earth {
-  left: 960px;
-  top: 255px;
-  width: 740px;
-  padding: 36px 40px;
-  background: rgba(8, 12, 20, 0.86);
+  left: 930px;
+  top: 210px;
+  width: 770px;
+  padding: 40px 44px;
+  background: rgba(8, 12, 20, 0.88);
   border: 1px solid var(--hairline);
   border-top: 2px solid var(--ice);
+}
+
+.slide.visible .slide-3-layout.focus-earth .col-earth h3,
+.slide.visible .slide-3-layout.focus-moon .col-moon h3 {
+  font-size: 42px;
+}
+
+.slide.visible .slide-3-layout.focus-earth .col-earth .clean-list li,
+.slide.visible .slide-3-layout.focus-moon .col-moon .clean-list li {
+  font-size: 31px;
+  line-height: 1.48;
 }
 
 /* Close-up Inspect Mode: Cận cảnh Mặt Trăng -> Card LEFT, Planet RIGHT (Zero overlap!) */
@@ -648,10 +661,10 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .slide.visible .slide-3-layout.focus-moon .col-moon {
   left: 0;
-  top: 270px;
-  width: 740px;
-  padding: 36px 40px;
-  background: rgba(8, 12, 20, 0.86);
+  top: 225px;
+  width: 770px;
+  padding: 40px 44px;
+  background: rgba(8, 12, 20, 0.88);
   border: 1px solid var(--hairline);
   border-top: 2px solid var(--silver);
 }
@@ -682,16 +695,16 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .motion-kicker {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 25px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .open-3d-frame {
   width: 100%;
   flex: 1;
-  min-height: 440px;
+  min-height: 410px;
   position: relative;
   background: transparent;
   cursor: grab;
@@ -703,8 +716,8 @@ body.slide-mode-9 #sun-flare-overlay {
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 21px;
+  font-weight: 600;
   color: var(--gold-soft);
   pointer-events: none;
 }
@@ -716,10 +729,10 @@ body.slide-mode-9 #sun-flare-overlay {
   left: 50%;
   top: 66%;
   transform: translate(-50%, 0);
-  padding: 2px 10px;
+  padding: 3px 12px;
   border-radius: 4px;
-  background: rgba(4, 6, 11, 0.72);
-  font-size: 17px;
+  background: rgba(4, 6, 11, 0.76);
+  font-size: 20px;
   font-weight: 600;
   color: var(--gold-soft);
   pointer-events: none;
@@ -727,11 +740,11 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .orbit-tag-earth {
   position: absolute;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 4px;
-  background: rgba(6, 10, 18, 0.82);
-  border: 1px solid rgba(142, 197, 245, 0.35);
-  font-size: 16px;
+  background: rgba(6, 10, 18, 0.86);
+  border: 1px solid rgba(142, 197, 245, 0.4);
+  font-size: 19px;
   font-weight: 500;
   color: #dceeff;
   pointer-events: none;
@@ -739,9 +752,9 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .motion-desc {
-  font-size: 22px;
-  color: var(--ink-secondary);
-  margin: 14px 0 18px;
+  font-size: 26px;
+  color: #d8dfec;
+  margin: 12px 0 16px;
   text-align: center;
 }
 
@@ -751,14 +764,14 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .stat-value {
   font-family: var(--font-mono);
-  font-size: 38px;
+  font-size: 44px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .stat-label {
-  font-size: 18px;
-  color: var(--ink-muted);
+  font-size: 21px;
+  color: var(--ink-secondary);
   margin-top: 6px;
 }
 
@@ -819,16 +832,16 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .plane-label {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.12em;
   margin-bottom: 8px;
 }
 
 .plane-note p {
-  font-size: 21px;
-  line-height: 1.48;
-  color: #e4e9f2;
+  font-size: 25px;
+  line-height: 1.44;
+  color: #eaedf5;
 }
 
 .s5-sim-controls {
@@ -871,7 +884,7 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .s5-statement {
-  padding: 24px 30px;
+  padding: 22px 28px;
   background: var(--bg-matte);
   border-top: 1px solid rgba(232, 184, 75, 0.42);
   border-radius: 6px;
@@ -881,9 +894,9 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .s5-statement p {
-  font-size: 21px;
-  line-height: 1.5;
-  color: #eceff6;
+  font-size: 25px;
+  line-height: 1.45;
+  color: #f0f3f9;
 }
 
 /* ==========================================================================
@@ -915,9 +928,9 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .s6-definition-block p {
-  font-size: 22px;
-  line-height: 1.54;
-  color: #edf0f7;
+  font-size: 27px;
+  line-height: 1.48;
+  color: #f1f4fa;
 }
 
 .s6-controls-block {
@@ -953,13 +966,13 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 /* ==========================================================================
-   SLIDE 7: NHẬT THỰC CÓ NHỮNG DẠNG NÀO? (3 CLEAN EDITORIAL COLUMNS)
+   SLIDE 7: NHẬT THỰC CÓ NHỮNG DẠNG NÀO? (3 COLUMNS + SPOTLIGHT FOCUS MODE)
    ========================================================================== */
 .s7-columns {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
+  gap: 44px;
   margin-top: 22px;
   min-height: 0;
 }
@@ -971,13 +984,12 @@ body.slide-mode-9 #sun-flare-overlay {
   transition: transform 0.3s var(--ease-out-expo);
 }
 
-.eclipse-col:hover,
-.eclipse-col.focused {
+.eclipse-col:hover {
   transform: translateY(-6px);
 }
 
 .eclipse-3d-frame {
-  height: 410px;
+  height: 365px;
   width: 100%;
   background: transparent;
   flex-shrink: 0;
@@ -986,7 +998,7 @@ body.slide-mode-9 #sun-flare-overlay {
 .eclipse-rule {
   height: 2px;
   width: 100%;
-  margin: 10px 0 22px;
+  margin: 8px 0 18px;
   flex-shrink: 0;
 }
 .rule-gold   { background: var(--gold); }
@@ -995,26 +1007,115 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .eclipse-col-body {
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .eclipse-col-body h3 {
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-/* ==========================================================================
-   SLIDE 8: NHẬT THỰC DIỄN RA NHƯ THẾ NÀO?
-   ========================================================================== */
-.slide-8-layout {
-  justify-content: space-between;
+.eclipse-col-body .clean-list li {
+  font-size: 23px;
+  line-height: 1.46;
+}
+
+.spot-nav-row {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+/* Slide 7 Spotlight Mode: 1 giant left 3D eclipse + giant right readable text! */
+.slide-7-layout.spotlight-active .s7-columns {
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.slide-7-layout.spotlight-active .eclipse-col {
+  display: none;
+  cursor: default;
+}
+
+.slide-7-layout.spotlight-active .eclipse-col:hover {
+  transform: none;
+}
+
+.slide-7-layout.spot-total .type-total,
+.slide-7-layout.spot-annular .type-annular,
+.slide-7-layout.spot-partial .type-partial {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  align-items: center;
+  gap: 64px;
+  height: 100%;
+}
+
+.slide-7-layout.spotlight-active .eclipse-3d-frame {
+  height: 680px;
+}
+
+.slide-7-layout.spotlight-active .eclipse-col-body {
+  padding: 40px 48px;
+  background: rgba(8, 12, 20, 0.82);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+}
+
+.slide-7-layout.spotlight-active .eclipse-rule {
+  width: 120px;
+  height: 3px;
+  margin: 0 0 24px;
+}
+
+.slide-7-layout.spotlight-active .eclipse-col-body h3 {
+  font-size: 44px;
+  margin-bottom: 26px;
+}
+
+.slide-7-layout.spotlight-active .eclipse-col-body .clean-list {
   gap: 20px;
 }
 
+.slide-7-layout.spotlight-active .eclipse-col-body .clean-list li {
+  font-size: 32px;
+  line-height: 1.46;
+}
+
+.slide-7-layout.spotlight-active .spot-nav-row {
+  display: flex;
+}
+
+/* ==========================================================================
+   SLIDE 8: NHẬT THỰC DIỄN RA NHƯ THẾ NÀO? (4 STAGES + STAGE SPOTLIGHT MODE)
+   ========================================================================== */
+.slide-8-layout {
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.s8-heading {
+  font-size: 38px;
+}
+
+.s8-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s8-header-tools .seg-btn {
+  padding: 8px 13px;
+  font-size: 15px;
+}
+
 .s8-theater {
-  height: 390px;
+  height: 375px;
   display: flex;
   flex-direction: column;
   border-top: 1px solid var(--hairline);
@@ -1040,7 +1141,7 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .scrubber-lbl {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
@@ -1053,26 +1154,26 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .scrubber-readout {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   color: var(--gold-soft);
-  min-width: 280px;
+  min-width: 310px;
   text-align: right;
 }
 
 .s8-stages-row {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 28px 1fr 28px 1.15fr 28px 1fr;
+  grid-template-columns: 1fr 24px 1fr 24px 1.18fr 24px 1fr;
   align-items: stretch;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stage-col {
   padding: 18px 20px;
   border-top: 2px solid var(--hairline);
-  background: rgba(8, 11, 18, 0.56);
-  border-radius: 4px;
+  background: rgba(8, 11, 18, 0.62);
+  border-radius: 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1083,22 +1184,23 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .stage-col:hover {
   border-top-color: rgba(232, 184, 75, 0.55);
-  background: rgba(14, 18, 28, 0.72);
+  background: rgba(14, 18, 28, 0.78);
 }
 
 .stage-col.active {
   border-top-color: var(--gold);
-  background: rgba(18, 19, 25, 0.84);
+  background: rgba(18, 19, 25, 0.88);
 }
 
 .stage-glyph {
   margin-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .stage-num {
   font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--gold);
   margin-bottom: 4px;
@@ -1106,22 +1208,22 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .stage-title {
   font-family: var(--font-display);
-  font-size: 23px;
+  font-size: 25px;
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 10px;
 }
 
 .stage-desc {
-  font-size: 18px;
-  line-height: 1.46;
-  color: #d6dce8;
+  font-size: 21px;
+  line-height: 1.44;
+  color: #dfe5f0;
 }
 
 .stage-desc-gold {
   margin-top: 10px;
-  font-size: 17px;
-  line-height: 1.42;
+  font-size: 19.5px;
+  line-height: 1.4;
   color: var(--gold);
   font-weight: 500;
 }
@@ -1134,8 +1236,70 @@ body.slide-mode-9 #sun-flare-overlay {
   font-size: 26px;
 }
 
+.s8-spot-nav {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* Slide 8 Stage Spotlight Mode: promoted stage becomes a HUGE main card! */
+.slide-8-layout.stage-spotlight .s8-stages-row {
+  grid-template-columns: 1fr;
+}
+
+.slide-8-layout.stage-spotlight .stage-arrow,
+.slide-8-layout.stage-spotlight .stage-col {
+  display: none;
+}
+
+.slide-8-layout.stage-spotlight .stage-col.spot-main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 54px;
+  padding: 36px 56px;
+  background: rgba(9, 13, 22, 0.88);
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--gold);
+  cursor: default;
+}
+
+.slide-8-layout.stage-spotlight .stage-col.spot-main .stage-glyph svg {
+  width: 136px;
+  height: 136px;
+}
+
+.slide-8-layout.stage-spotlight .stage-col.spot-main .stage-num {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.slide-8-layout.stage-spotlight .stage-col.spot-main .stage-title {
+  font-size: 46px;
+  margin-bottom: 16px;
+}
+
+.slide-8-layout.stage-spotlight .stage-col.spot-main .stage-desc {
+  font-size: 32px;
+  line-height: 1.45;
+  color: #f3f6fb;
+}
+
+.slide-8-layout.stage-spotlight .stage-col.spot-main .stage-desc-gold {
+  margin-top: 16px;
+  font-size: 28px;
+  line-height: 1.42;
+}
+
+.slide-8-layout.stage-spotlight .s8-spot-nav {
+  display: flex;
+}
+
 /* ==========================================================================
-   SLIDE 9: KHOẢNH KHẮC BẦU TRỜI ĐỔI MÀU (OPEN CINEMATIC FINALE)
+   SLIDE 9: KHOẢNH KHẮC BẦU TRỜI ĐỔI MÀU (EXTRA-LARGE READABLE CLASSROOM TYPE)
    ========================================================================== */
 .slide-9-layout {
   flex-direction: row;
@@ -1143,31 +1307,33 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 .s9-content-col {
-  width: 810px;
-  padding-right: 40px;
+  width: 900px;
+  padding-right: 36px;
 }
 
 .s9-heading {
-  font-size: 46px;
-  line-height: 1.18;
-  margin-bottom: 22px;
+  font-size: 52px;
+  line-height: 1.15;
+  margin-bottom: 24px;
 }
 
 .s9-subtitle {
-  font-size: 23px;
+  font-size: 28px;
   font-weight: 500;
   color: var(--gold);
-  line-height: 1.48;
-  margin-bottom: 36px;
+  line-height: 1.44;
+  margin-bottom: 34px;
 }
 
 .s9-list {
-  gap: 18px;
-  margin-bottom: 42px;
+  gap: 22px;
+  margin-bottom: 40px;
 }
 
 .s9-list li {
-  font-size: 23px;
+  font-size: 31px;
+  line-height: 1.44;
+  color: #f2f5fb;
 }
 
 .s9-corona-spacer {
@@ -1193,7 +1359,7 @@ body.slide-mode-9 #sun-flare-overlay {
 
 .thanks-title {
   font-family: var(--font-display);
-  font-size: 64px;
+  font-size: 68px;
   font-weight: 800;
   line-height: 1.16;
   letter-spacing: -0.015em;
@@ -1204,22 +1370,22 @@ body.slide-mode-9 #sun-flare-overlay {
   width: 120px;
   height: 2px;
   background: var(--gold);
-  margin: 34px 0 26px;
+  margin: 32px 0 24px;
 }
 
 .thanks-subtitle {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   color: var(--gold-soft);
   margin-bottom: 14px;
 }
 
 .thanks-note {
-  font-size: 21px;
+  font-size: 25px;
   color: var(--ink-secondary);
   line-height: 1.5;
-  margin-bottom: 34px;
+  margin-bottom: 32px;
 }
 
 .thanks-actions {

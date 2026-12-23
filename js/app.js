@@ -261,31 +261,69 @@
     });
   }
 
-  // Slide 7: Focus hovered/clicked eclipse columns
+  // Slide 7: Spotlight Focus Mode (Xem cả 3 / Toàn phần / Hình khuyên / Một phần)
+  var s7Layout = document.getElementById('slide-7-layout');
+  var s7SpotBtns = document.querySelectorAll('[data-s7-spot]');
   var s7Cols = document.querySelectorAll('.eclipse-col');
-  s7Cols.forEach(function (col) {
-    var type = col.getAttribute('data-eclipse-type');
-    col.addEventListener('mouseenter', function () { if (S) S.s7Focus = type; });
-    col.addEventListener('mouseleave', function () { if (S) S.s7Focus = null; });
-    col.addEventListener('click', function () {
-      var already = col.classList.contains('focused');
-      s7Cols.forEach(function (c) { c.classList.remove('focused'); });
-      if (!already) {
-        col.classList.add('focused');
-        if (S) S.s7Focus = type;
-      } else if (S) {
-        S.s7Focus = null;
+  var s7Order = ['total', 'annular', 'partial'];
+  var s7CurrentSpot = 'all';
+
+  function setSlide7Spotlight(mode) {
+    s7CurrentSpot = mode;
+    if (s7Layout) {
+      s7Layout.classList.remove('spotlight-active', 'spot-total', 'spot-annular', 'spot-partial');
+      if (mode !== 'all') {
+        s7Layout.classList.add('spotlight-active', 'spot-' + mode);
       }
+    }
+    s7SpotBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-s7-spot') === mode);
+    });
+    if (S) S.s7Focus = (mode === 'all') ? null : mode;
+  }
+
+  s7SpotBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setSlide7Spotlight(btn.getAttribute('data-s7-spot'));
     });
   });
 
-  // Slide 8: Live Transit Mode, Scrubber, & 4-Stage Columns
+  document.querySelectorAll('[data-s7-nav]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var idx = s7Order.indexOf(s7CurrentSpot);
+      if (idx === -1) idx = 0;
+      var dir = btn.getAttribute('data-s7-nav') === 'next' ? 1 : -1;
+      setSlide7Spotlight(s7Order[(idx + dir + s7Order.length) % s7Order.length]);
+    });
+  });
+
+  s7Cols.forEach(function (col) {
+    var type = col.getAttribute('data-eclipse-type');
+    col.addEventListener('mouseenter', function () {
+      if (S && s7CurrentSpot === 'all') S.s7Focus = type;
+    });
+    col.addEventListener('mouseleave', function () {
+      if (S && s7CurrentSpot === 'all') S.s7Focus = null;
+    });
+    col.addEventListener('click', function () {
+      if (s7CurrentSpot === 'all') setSlide7Spotlight(type);
+    });
+  });
+
+  // Slide 8: Live Transit Mode, Scrubber, 4-Stage Columns & Stage Spotlight Mode!
+  var s8Layout = document.getElementById('slide-8-layout');
   var s8ModeTotal = document.getElementById('s8-mode-total');
   var s8ModeAnnular = document.getElementById('s8-mode-annular');
   var s8PlayBtn = document.getElementById('s8-btn-play');
   var s8Progress = document.getElementById('s8-progress');
   var s8Readout = document.getElementById('s8-stage-readout');
   var s8Cols = document.querySelectorAll('.stage-col');
+  var s8SpotBtns = document.querySelectorAll('[data-s8-spot]');
+  var s8SpotPrev = document.getElementById('s8-spot-prev');
+  var s8SpotNext = document.getElementById('s8-spot-next');
+  var s8CurrentSpot = 'all'; // 'all' | 0 | 1 | 2 | 3
 
   var stageNames = [
     'Giai đoạn 1 · Bắt đầu',
@@ -307,7 +345,49 @@
     if (s8Progress) s8Progress.value = Math.round(p * 1000);
   }
 
+  function setSlide8Spotlight(mode) {
+    s8CurrentSpot = mode;
+    s8SpotBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-s8-spot') === String(mode));
+    });
+    s8Cols.forEach(function (c, i) {
+      c.classList.toggle('spot-main', mode !== 'all' && i === Number(mode));
+    });
+
+    if (s8Layout) {
+      s8Layout.classList.toggle('stage-spotlight', mode !== 'all');
+    }
+
+    if (mode !== 'all' && S) {
+      var idx = Number(mode);
+      S.s8Playing = false;
+      if (s8PlayBtn) { s8PlayBtn.textContent = 'Phát tiếp'; s8PlayBtn.classList.add('active'); }
+      S.s8Progress = stageTargets[idx];
+      updateStageUI(S.s8Progress);
+    }
+  }
+
   global.onSlide8Progress = updateStageUI;
+
+  s8SpotBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-s8-spot');
+      setSlide8Spotlight(val === 'all' ? 'all' : parseInt(val, 10));
+    });
+  });
+
+  if (s8SpotPrev) {
+    s8SpotPrev.addEventListener('click', function () {
+      var idx = (s8CurrentSpot === 'all') ? 0 : Number(s8CurrentSpot);
+      setSlide8Spotlight((idx + 3) % 4);
+    });
+  }
+  if (s8SpotNext) {
+    s8SpotNext.addEventListener('click', function () {
+      var idx = (s8CurrentSpot === 'all') ? 0 : Number(s8CurrentSpot);
+      setSlide8Spotlight((idx + 1) % 4);
+    });
+  }
 
   if (s8ModeTotal && s8ModeAnnular && S) {
     s8ModeTotal.addEventListener('click', function () {
@@ -341,11 +421,9 @@
 
   s8Cols.forEach(function (col, idx) {
     col.addEventListener('click', function () {
-      if (!S) return;
-      S.s8Playing = false;
-      if (s8PlayBtn) { s8PlayBtn.textContent = 'Phát tiếp'; s8PlayBtn.classList.add('active'); }
-      S.s8Progress = stageTargets[idx];
-      updateStageUI(S.s8Progress);
+      if (s8CurrentSpot === 'all') {
+        setSlide8Spotlight(idx);
+      }
     });
   });
 

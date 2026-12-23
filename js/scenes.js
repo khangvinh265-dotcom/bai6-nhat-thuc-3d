@@ -411,7 +411,7 @@
     buildSlide3() {
       var group = new THREE.Group();
       var stage = new THREE.Group();
-      stage.position.set(0, 1.05, 0);
+      stage.position.set(0, 1.22, 0);
       group.add(stage);
 
       var sunDir = new THREE.Vector3(-0.65, 0.28, 0.72).normalize();
@@ -810,7 +810,7 @@
     buildSlide9() {
       var group = new THREE.Group();
       var pivot = new THREE.Group();
-      pivot.position.set(2.1, 0.02, 0);
+      pivot.position.set(2.35, 0.02, 0);
       group.add(pivot);
 
       var corona9 = global.CosmicTextures.createCoronaMaterial({
@@ -1182,17 +1182,17 @@
         var tLookX = 0, tLookY = 0;
 
         if (this.state.s3Focus === 'earth') {
-          // Put zoomed Earth cleanly on LEFT half (stage X ~ 558px), clear of RIGHT info column (X >= 1070px)
-          tCamX = -2.70; tCamY = 1.05; tCamZ = 5.15;
-          tLookX = -2.70; tLookY = 1.05;
+          // Put zoomed Earth cleanly on LEFT half, clear of RIGHT enlarged info column
+          tCamX = -2.75; tCamY = 1.22; tCamZ = 5.25;
+          tLookX = -2.75; tLookY = 1.22;
           g3.earthHolder.rotation.y = this.orbit.main.rotY * 0.9;
           g3.earthHolder.rotation.x = this.orbit.main.rotX * 0.6;
           g3.stage.rotation.y = lerp(g3.stage.rotation.y, 0, 0.1);
           g3.stage.rotation.x = lerp(g3.stage.rotation.x, 0, 0.1);
         } else if (this.state.s3Focus === 'moon') {
-          // Put zoomed Moon cleanly on RIGHT half (stage X ~ 1371px), clear of LEFT info column (X <= 850px)
-          tCamX = 3.69; tCamY = 1.05; tCamZ = 1.82;
-          tLookX = 3.69; tLookY = 1.05;
+          // Put zoomed Moon cleanly on RIGHT half, clear of LEFT enlarged info column
+          tCamX = 3.68; tCamY = 1.22; tCamZ = 1.86;
+          tLookX = 3.68; tLookY = 1.22;
           g3.moonHolder.rotation.y = this.orbit.main.rotY * 0.9;
           g3.moonHolder.rotation.x = this.orbit.main.rotX * 0.6;
           g3.stage.rotation.y = lerp(g3.stage.rotation.y, 0, 0.1);
