@@ -467,8 +467,66 @@
           </div>
         </section>
 
-        <!-- ==================== SLIDE 10: LỜI CẢM ƠN ==================== -->
-        <section class="slide" data-slide="9" data-section="Lời cảm ơn" data-title="Cảm ơn thầy cô và các bạn">
+        <!-- ==================== SLIDE 10: TRÒ CHƠI TRẮC NGHIỆM ==================== -->
+        <section class="slide" data-slide="9" data-section="Trò chơi củng cố" data-title="Trò chơi trắc nghiệm (7 câu hỏi)">
+          <div class="slide-inner slide-quiz-layout">
+            <header class="slide-header quiz-topbar reveal">
+              <div class="quiz-brand-row">
+                <h2 class="slide-heading quiz-heading">TRÒ CHƠI TRẮC NGHIỆM</h2>
+                <span class="quiz-progress-badge" id="quiz-progress-badge">Sẵn sàng · 7 câu hỏi</span>
+              </div>
+              <div class="quiz-top-right">
+                <div class="quiz-jump-dots" id="quiz-jump-dots" aria-label="Chọn nhanh câu hỏi"></div>
+                <div class="quiz-score-pill" id="quiz-score-pill">Điểm: 0 / 7</div>
+              </div>
+            </header>
+
+            <div class="quiz-stage reveal" id="quiz-stage">
+              <!-- Screen A: Intro (ARE YOU READY?) -->
+              <div class="quiz-screen quiz-intro active" id="quiz-screen-intro">
+                <div class="editorial-eyebrow">CỦNG CỐ KIẾN THỨC · BÀI 6</div>
+                <div class="quiz-ready-title">ARE YOU<br />READY?</div>
+                <div class="thanks-rule" aria-hidden="true"></div>
+                <p class="quiz-intro-desc">7 câu hỏi trắc nghiệm nhanh về Trái Đất, Mặt Trăng và hiện tượng Nhật thực</p>
+                <button class="quiz-primary-btn" id="btn-quiz-start">Bắt đầu trò chơi ›</button>
+              </div>
+
+              <!-- Screen B: Active Question -->
+              <div class="quiz-screen quiz-play" id="quiz-screen-play">
+                <div class="quiz-q-header">
+                  <span class="quiz-q-tag" id="quiz-q-tag">CÂU 1 / 7</span>
+                  <span class="quiz-multi-tag" id="quiz-multi-tag">Chọn nhiều đáp án</span>
+                </div>
+                <h3 class="quiz-question-text" id="quiz-question-text"></h3>
+                <div class="quiz-options-grid" id="quiz-options-grid"></div>
+                <div class="quiz-feedback-bar" id="quiz-feedback-bar"></div>
+                <div class="quiz-play-actions">
+                  <button class="ctrl-btn" id="btn-quiz-prev-q">‹ Câu trước</button>
+                  <button class="ctrl-btn" id="btn-quiz-reveal">Hiện đáp án</button>
+                  <button class="quiz-primary-btn compact" id="btn-quiz-submit" style="display:none;">Kiểm tra đáp án</button>
+                  <button class="quiz-primary-btn compact" id="btn-quiz-next-q">Câu tiếp ›</button>
+                </div>
+              </div>
+
+              <!-- Screen C: Outro (Thanks for Playing) -->
+              <div class="quiz-screen quiz-outro" id="quiz-screen-outro">
+                <div class="editorial-eyebrow">HOÀN THÀNH TRÒ CHƠI</div>
+                <div class="quiz-ready-title">Thanks for<br />Playing</div>
+                <div class="thanks-rule" aria-hidden="true"></div>
+                <div class="quiz-final-score" id="quiz-final-score">0 / 7 câu đúng</div>
+                <p class="quiz-outro-msg" id="quiz-outro-msg"></p>
+                <div class="quiz-summary-dots" id="quiz-summary-dots"></div>
+                <div class="inline-controls thanks-actions">
+                  <button class="ctrl-btn" id="btn-quiz-restart">Chơi lại từ đầu</button>
+                  <button class="quiz-primary-btn compact" id="btn-quiz-to-thanks">Sang Lời cảm ơn ›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: LỜI CẢM ƠN ==================== -->
+        <section class="slide" data-slide="10" data-section="Lời cảm ơn" data-title="Cảm ơn thầy cô và các bạn">
           <div class="slide-inner slide-10-layout">
             <div class="thanks-block">
               <div class="editorial-eyebrow reveal">CHUYÊN ĐỀ VẬT LÍ 10 · NHÓM 3</div>
@@ -496,7 +554,7 @@
     <!-- Minimal Quiet Top Presentation Chrome (outside 1920x1080 stage) -->
     <header class="deck-top-chrome">
       <div class="chrome-left">
-        <span class="folio-num" id="folio-num">01 / 10</span>
+        <span class="folio-num" id="folio-num">01 / 11</span>
         <span class="folio-sep">·</span>
         <span class="folio-sec" id="hud-section-label">Trang bìa</span>
       </div>
@@ -593,7 +651,7 @@
       <div class="overview-backdrop" id="overview-backdrop"></div>
       <div class="overview-panel">
         <div class="overview-header">
-          <h3>Mục lục bài thuyết trình · 10 Slide</h3>
+          <h3>Mục lục bài thuyết trình · 11 Slide</h3>
           <button class="chrome-btn icon-only" id="btn-close-overview" aria-label="Đóng mục lục">✕</button>
         </div>
         <div class="overview-grid" id="overview-grid"></div>

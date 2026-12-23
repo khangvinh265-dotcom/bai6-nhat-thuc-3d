@@ -223,6 +223,36 @@
       osc.stop(now + 0.9);
     }
 
+    playQuizSfx(type) {
+      // Crisp, pleasant Web Audio quiz sound effects (correct / wrong / victory)
+      this.initContext();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+
+      var now = this.ctx.currentTime;
+      var notes = type === 'correct'
+        ? [523.25, 659.25, 783.99]
+        : type === 'victory'
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : [280.0, 215.0];
+
+      for (var i = 0; i < notes.length; i++) {
+        var osc = this.ctx.createOscillator();
+        var g = this.ctx.createGain();
+        var t0 = now + i * (type === 'wrong' ? 0.11 : 0.085);
+        osc.type = type === 'wrong' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(notes[i], t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(type === 'wrong' ? 0.11 : 0.13, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + (type === 'victory' ? 0.65 : 0.34));
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.onended = (function (gainNode) { return function () { gainNode.disconnect(); }; })(g);
+        osc.start(t0);
+        osc.stop(t0 + (type === 'victory' ? 0.7 : 0.38));
+      }
+    }
+
     start() {
       this.initContext();
       if (!this.ctx) return false;

@@ -160,14 +160,14 @@
       this.mainSunLight.position.set(-10, 3, 6);
       this.mainScene.add(this.mainSunLight);
 
-      // Build primary full-stage 3D scenes
+      // Build primary full-stage 3D scenes (index 9 = Quiz uses pure starry cosmos; index 10 = Lời cảm ơn)
       this.slideGroups[0] = this.buildSlide1();
       this.slideGroups[1] = this.buildSlide2();
       this.slideGroups[2] = this.buildSlide3();
       this.slideGroups[4] = this.buildSlide5();
       this.slideGroups[5] = this.buildSlide6();
       this.slideGroups[8] = this.buildSlide9();
-      this.slideGroups[9] = this.buildSlide10();
+      this.slideGroups[10] = this.buildSlide10();
 
       for (var i = 0; i < this.slideGroups.length; i++) {
         if (this.slideGroups[i]) {
@@ -1045,7 +1045,7 @@
       else if (index === 4) this.mainCamera.position.set(0, 1.45, 11.7);
       else if (index === 5) this.mainCamera.position.set(0, 0.25, 12.0);
       else if (index === 8) this.mainCamera.position.set(0, 0, 9.8);
-      else if (index === 9) this.mainCamera.position.set(0, 0, 10.2);
+      else if (index === 10) this.mainCamera.position.set(0, 0, 10.2);
       else this.mainCamera.position.set(0, 0, 10.2);
 
       this.mainCamera.lookAt(0, 0, 0);
@@ -1417,8 +1417,8 @@
         this.placeLabel('s9-moon',   wDisc,   265,  96, true, 'rgba(244,246,250,0.82)', b9);
       }
 
-      else if (s === 9) {
-        var g10 = this.slideGroups[9].userData;
+      else if (s === 10) {
+        var g10 = this.slideGroups[10].userData;
         g10.earth.rotation.y += dt * 0.065;
         g10.moon.rotation.y += dt * 0.14;
         g10.moon.position.y = 5.35 + Math.sin(this.time * 0.55) * 0.09;

@@ -101,7 +101,7 @@
     if (btnMobilePrev) btnMobilePrev.disabled = (current === 0);
     if (btnMobileNext) btnMobileNext.disabled = (current === totalSlides - 1);
 
-    var draggableSlide = (current === 0 || current === 1 || current === 2 || current === 3 || current === 4 || current === 5 || current === 8 || current === 9);
+    var draggableSlide = (current === 0 || current === 1 || current === 2 || current === 3 || current === 4 || current === 5 || current === 8 || current === 10);
     if (dragWhisper) dragWhisper.style.opacity = draggableSlide ? '0.85' : '0';
 
     if (global.CosmicScenes) {
@@ -560,7 +560,7 @@
     });
   });
 
-  // Slide 9: Diamond Ring & Slide 10: Restart
+  // Slide 9: Diamond Ring & Slide 11: Restart
   var s9DiamondBtn = document.getElementById('s9-btn-diamond');
   var s10RestartBtn = document.getElementById('s10-btn-restart');
   if (s9DiamondBtn) {
@@ -571,6 +571,315 @@
   if (s10RestartBtn) {
     s10RestartBtn.addEventListener('click', function () { goToSlide(0); });
   }
+
+  /* ---------------- SLIDE 10: INTERACTIVE 7-QUESTION TRIVIA QUIZ ---------------- */
+  var QUIZ_DATA = [
+    {
+      q: 'Câu 1. Đường kính của Trái Đất qua xích đạo có giá trị xấp xỉ là bao nhiêu?',
+      options: ['6378 km', '12756 km', '384000 km', '108000 km'],
+      correct: [1],
+      twoCol: true,
+      explain: 'Chính xác! Đường kính của Trái Đất qua xích đạo khoảng 12 756 km (6 378 km là bán kính).'
+    },
+    {
+      q: 'Câu 2. Góc hợp bởi mặt phẳng quỹ đạo của Mặt Trăng quanh Trái Đất và mặt phẳng quỹ đạo của Trái Đất quanh Mặt Trời có đặc điểm như thế nào?',
+      options: ['Thẳng hàng, không nghiêng', 'Nghiêng một góc nhỏ', 'Nghiêng một góc lớn', 'Vuông góc với nhau'],
+      correct: [1],
+      twoCol: false,
+      explain: 'Chính xác! Mặt phẳng Bạch đạo và mặt phẳng Hoàng đạo lệch nhau một góc nhỏ khoảng 5°.'
+    },
+    {
+      q: 'Câu 3. Thời gian để Trái Đất tự quay hết một vòng quanh trục Bắc – Nam là:',
+      options: ['12 giờ.', '24 giờ.', '23 giờ 56 phút 4 giây', '365,25 ngày'],
+      correct: [2],
+      twoCol: false,
+      explain: 'Chính xác! Trái Đất tự quay hết một vòng quanh trục Bắc – Nam trong 23 giờ 56 phút 4 giây.'
+    },
+    {
+      q: 'Câu 4. Điều kiện cơ bản để xảy ra nhật thực là:',
+      options: [
+        'Trái Đất ở giữa Mặt Trời và Mặt Trăng, gần như nằm trên cùng một đường thẳng',
+        'Mặt Trăng nằm giữa Mặt Trời và Trái Đất, gần như nằm trên cùng một đường thẳng',
+        'Mặt Trời nằm giữa Mặt Trăng và Trái Đất, gần như nằm trên cùng một đường thẳng',
+        'Mặt Trăng nằm vuông góc với đường nối Mặt Trời và Trái Đất.'
+      ],
+      correct: [1],
+      twoCol: false,
+      explain: 'Chính xác! Nhật thực xảy ra khi Mặt Trăng ở vị trí giữa Mặt Trời và Trái Đất, ba thiên thể gần như thẳng hàng.'
+    },
+    {
+      q: 'Câu 5. Đĩa Mặt Trăng che khuất đĩa Mặt Trời trong quá trình nhật thực (nhìn từ Trái Đất) thường bắt đầu từ:',
+      options: ['Rìa trái của Mặt Trời.', 'Chính giữa Mặt Trời.', 'Rìa phải của Mặt Trời.', 'Phía dưới của Mặt Trời.'],
+      correct: [2],
+      twoCol: false,
+      explain: 'Chính xác! Ở Giai đoạn 1, đĩa Mặt Trăng bắt đầu che khuất Mặt Trời từ rìa phải rồi lớn dần.'
+    },
+    {
+      q: 'Câu 6. Trong thời gian xảy ra nhật thực toàn phần, thành phần nào của Mặt Trời có thể quan sát được rõ hơn so với bình thường?',
+      options: ['Lõi Mặt Trời.', 'Vành nhật hoa (corona).', 'Vùng đối lưu bên trong Mặt Trời.', 'Tâm của Mặt Trời.'],
+      correct: [1],
+      twoCol: false,
+      explain: 'Chính xác! Khi Mặt Trời bị che khuất hoàn toàn, vành nhật hoa (corona) hiện ra rất rõ quanh đĩa Mặt Trời.'
+    },
+    {
+      qHtml: 'Câu 7. Những phát biểu nào sau đây <span class="word-wrong">sai</span> về Mặt Trăng? (nhiều lựa chọn)',
+      options: [
+        'Là một hành tinh trong Hệ Mặt Trời.',
+        'Là vệ tinh tự nhiên duy nhất của Trái Đất.',
+        'Có kích thước nhỏ hơn Trái Đất khoảng 4 lần.',
+        'Cách Trái Đất trung bình khoảng 12 756 km.'
+      ],
+      correct: [0, 3],
+      multi: true,
+      twoCol: false,
+      explain: 'Đáp án đúng là A và D: Mặt Trăng là vệ tinh tự nhiên (không phải hành tinh) và cách Trái Đất trung bình khoảng 384 000 km (12 756 km là đường kính Trái Đất).'
+    }
+  ];
+
+  var qState = {
+    view: 'intro', // 'intro' | 'play' | 'outro'
+    index: 0,
+    answers: [],   // per-question { chosen: [], status: 'correct' | 'wrong' | 'revealed' }
+    pendingMulti: []
+  };
+
+  var qScreenIntro = document.getElementById('quiz-screen-intro');
+  var qScreenPlay  = document.getElementById('quiz-screen-play');
+  var qScreenOutro = document.getElementById('quiz-screen-outro');
+  var qBadge       = document.getElementById('quiz-progress-badge');
+  var qScorePill   = document.getElementById('quiz-score-pill');
+  var qJumpDots    = document.getElementById('quiz-jump-dots');
+  var qTag         = document.getElementById('quiz-q-tag');
+  var qMultiTag    = document.getElementById('quiz-multi-tag');
+  var qText        = document.getElementById('quiz-question-text');
+  var qGrid        = document.getElementById('quiz-options-grid');
+  var qFeedback    = document.getElementById('quiz-feedback-bar');
+  var btnQStart    = document.getElementById('btn-quiz-start');
+  var btnQPrev     = document.getElementById('btn-quiz-prev-q');
+  var btnQReveal   = document.getElementById('btn-quiz-reveal');
+  var btnQSubmit   = document.getElementById('btn-quiz-submit');
+  var btnQNext     = document.getElementById('btn-quiz-next-q');
+  var btnQRestart  = document.getElementById('btn-quiz-restart');
+  var btnQToThanks = document.getElementById('btn-quiz-to-thanks');
+  var qFinalScore  = document.getElementById('quiz-final-score');
+  var qOutroMsg    = document.getElementById('quiz-outro-msg');
+  var qSummaryDots = document.getElementById('quiz-summary-dots');
+
+  var optLetters = ['A', 'B', 'C', 'D'];
+  var qJumpBtns = [];
+
+  if (qJumpDots) {
+    QUIZ_DATA.forEach(function (_, idx) {
+      var b = document.createElement('button');
+      b.className = 'quiz-jdot';
+      b.textContent = String(idx + 1);
+      b.title = 'Câu ' + (idx + 1);
+      b.addEventListener('click', function () {
+        qState.view = 'play';
+        qState.index = idx;
+        qState.pendingMulti = [];
+        renderQuiz();
+      });
+      qJumpDots.appendChild(b);
+      qJumpBtns.push(b);
+    });
+  }
+
+  function getQuizScore() {
+    var sc = 0;
+    for (var i = 0; i < QUIZ_DATA.length; i++) {
+      if (qState.answers[i] && qState.answers[i].status === 'correct') sc++;
+    }
+    return sc;
+  }
+
+  function arraysEqualSorted(a, b) {
+    if (a.length !== b.length) return false;
+    var sa = a.slice().sort(), sb = b.slice().sort();
+    for (var i = 0; i < sa.length; i++) { if (sa[i] !== sb[i]) return false; }
+    return true;
+  }
+
+  function gradeQuestion(idx, chosenArr, isReveal) {
+    var item = QUIZ_DATA[idx];
+    var isRight = !isReveal && arraysEqualSorted(chosenArr, item.correct);
+    qState.answers[idx] = {
+      chosen: chosenArr.slice(),
+      status: isReveal ? 'revealed' : (isRight ? 'correct' : 'wrong')
+    };
+    if (!isReveal && global.CosmicAudio) {
+      global.CosmicAudio.playQuizSfx(isRight ? 'correct' : 'wrong');
+    }
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    if (!qScreenIntro) return;
+    var score = getQuizScore();
+    if (qScorePill) qScorePill.textContent = 'Điểm: ' + score + ' / ' + QUIZ_DATA.length;
+
+    qScreenIntro.classList.toggle('active', qState.view === 'intro');
+    qScreenPlay.classList.toggle('active', qState.view === 'play');
+    qScreenOutro.classList.toggle('active', qState.view === 'outro');
+
+    // Update top jump dots
+    qJumpBtns.forEach(function (btn, i) {
+      var ans = qState.answers[i];
+      btn.classList.toggle('current', qState.view === 'play' && qState.index === i);
+      btn.classList.toggle('is-correct', !!(ans && ans.status === 'correct'));
+      btn.classList.toggle('is-wrong', !!(ans && ans.status === 'wrong'));
+    });
+
+    if (qState.view === 'intro') {
+      qBadge.textContent = 'Sẵn sàng · ' + QUIZ_DATA.length + ' câu hỏi';
+      return;
+    }
+
+    if (qState.view === 'outro') {
+      qBadge.textContent = 'Hoàn thành · ' + QUIZ_DATA.length + ' / ' + QUIZ_DATA.length;
+      qFinalScore.textContent = score + ' / ' + QUIZ_DATA.length + ' câu đúng';
+      qOutroMsg.textContent = score === QUIZ_DATA.length
+        ? 'Xuất sắc! Cả lớp đã nắm trọn kiến thức Bài 6!'
+        : score >= 5
+          ? 'Rất tốt! Kiến thức về Trái Đất, Mặt Trăng và Nhật thực đã rất vững.'
+          : 'Cùng ôn lại những câu chưa đúng trước khi kết thúc bài thuyết trình nhé!';
+      qSummaryDots.innerHTML = '';
+      for (var s = 0; s < QUIZ_DATA.length; s++) {
+        var sd = document.createElement('span');
+        var a = qState.answers[s];
+        sd.className = 'quiz-sdot' + (a ? (a.status === 'correct' ? ' ok' : (a.status === 'wrong' ? ' bad' : '')) : '');
+        sd.textContent = String(s + 1);
+        qSummaryDots.appendChild(sd);
+      }
+      return;
+    }
+
+    // Play view
+    var item = QUIZ_DATA[qState.index];
+    var ans = qState.answers[qState.index];
+    qBadge.textContent = 'Câu ' + (qState.index + 1) + ' / ' + QUIZ_DATA.length;
+    qTag.textContent = 'CÂU ' + (qState.index + 1) + ' / ' + QUIZ_DATA.length;
+    qMultiTag.classList.toggle('show', !!item.multi);
+
+    if (item.qHtml) qText.innerHTML = item.qHtml;
+    else qText.textContent = item.q;
+
+    qGrid.className = 'quiz-options-grid' + (item.twoCol ? ' two-col' : '');
+    qGrid.innerHTML = '';
+
+    item.options.forEach(function (optText, oi) {
+      var btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.innerHTML = '<span class="quiz-opt-key">' + optLetters[oi] + '</span><span>' + optText + '</span>';
+
+      if (ans) {
+        btn.disabled = true;
+        var isCorrectOpt = item.correct.indexOf(oi) !== -1;
+        var wasChosen = ans.chosen.indexOf(oi) !== -1;
+        if (isCorrectOpt) btn.classList.add('correct');
+        else if (wasChosen) btn.classList.add('wrong');
+      } else {
+        if (item.multi && qState.pendingMulti.indexOf(oi) !== -1) {
+          btn.classList.add('selected');
+        }
+        btn.addEventListener('click', function () {
+          if (item.multi) {
+            var pos = qState.pendingMulti.indexOf(oi);
+            if (pos === -1) qState.pendingMulti.push(oi);
+            else qState.pendingMulti.splice(pos, 1);
+            renderQuiz();
+          } else {
+            gradeQuestion(qState.index, [oi], false);
+          }
+        });
+      }
+      qGrid.appendChild(btn);
+    });
+
+    // Feedback bar
+    qFeedback.className = 'quiz-feedback-bar';
+    if (ans) {
+      qFeedback.classList.add('show');
+      if (ans.status === 'correct') {
+        qFeedback.classList.add('fb-correct');
+        qFeedback.textContent = '✓ ' + item.explain;
+      } else if (ans.status === 'wrong') {
+        qFeedback.classList.add('fb-wrong');
+        qFeedback.textContent = '✕ Chưa chính xác. ' + item.explain;
+      } else {
+        qFeedback.classList.add('fb-info');
+        qFeedback.textContent = 'Đáp án: ' + item.explain;
+      }
+    } else {
+      qFeedback.textContent = '';
+    }
+
+    btnQPrev.disabled = (qState.index === 0);
+    btnQReveal.disabled = !!ans;
+    btnQSubmit.style.display = (item.multi && !ans) ? 'inline-flex' : 'none';
+    btnQSubmit.disabled = (qState.pendingMulti.length === 0);
+    btnQNext.textContent = (qState.index === QUIZ_DATA.length - 1) ? 'Xem kết quả ›' : 'Câu tiếp ›';
+  }
+
+  if (btnQStart) {
+    btnQStart.addEventListener('click', function () {
+      qState.view = 'play';
+      qState.index = 0;
+      qState.pendingMulti = [];
+      renderQuiz();
+    });
+  }
+  if (btnQPrev) {
+    btnQPrev.addEventListener('click', function () {
+      if (qState.index > 0) {
+        qState.index--;
+        qState.pendingMulti = [];
+        renderQuiz();
+      }
+    });
+  }
+  if (btnQReveal) {
+    btnQReveal.addEventListener('click', function () {
+      gradeQuestion(qState.index, QUIZ_DATA[qState.index].correct, true);
+    });
+  }
+  if (btnQSubmit) {
+    btnQSubmit.addEventListener('click', function () {
+      if (qState.pendingMulti.length > 0) {
+        gradeQuestion(qState.index, qState.pendingMulti, false);
+        qState.pendingMulti = [];
+      }
+    });
+  }
+  if (btnQNext) {
+    btnQNext.addEventListener('click', function () {
+      if (qState.index < QUIZ_DATA.length - 1) {
+        qState.index++;
+        qState.pendingMulti = [];
+        renderQuiz();
+      } else {
+        qState.view = 'outro';
+        if (global.CosmicAudio) global.CosmicAudio.playQuizSfx('victory');
+        renderQuiz();
+      }
+    });
+  }
+  if (btnQRestart) {
+    btnQRestart.addEventListener('click', function () {
+      qState.view = 'play';
+      qState.index = 0;
+      qState.answers = [];
+      qState.pendingMulti = [];
+      renderQuiz();
+    });
+  }
+  if (btnQToThanks) {
+    btnQToThanks.addEventListener('click', function () {
+      goToSlide(10);
+    });
+  }
+
+  renderQuiz();
 
   /* ---------------- KEYBOARD SHORTCUTS ---------------- */
   window.addEventListener('keydown', function (e) {
