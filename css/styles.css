@@ -60,12 +60,26 @@ html, body {
   height: 100dvh;
   overflow: hidden;
   background: var(--bg-void);
+  touch-action: manipulation;
+}
+
+/* Forced 90deg Landscape Presentation Mode when phone is held upright */
+.deck-viewport.mobile-force-landscape {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  transform-origin: 0 0;
+  transform: translateX(100vw) rotate(90deg);
 }
 
 #space-canvas,
 #fallback-canvas {
-  position: fixed;
+  position: absolute;
   display: block;
+  touch-action: none;
 }
 
 #space-canvas {
@@ -82,7 +96,7 @@ html, body {
 }
 
 .stage-overlay-layer {
-  position: fixed;
+  position: absolute;
   z-index: 2;
   pointer-events: none;
   overflow: hidden;
@@ -1393,10 +1407,11 @@ body.slide-mode-9 #sun-flare-overlay {
 }
 
 /* ==========================================================================
-   QUIET OUTER PRESENTATION CHROME (position: fixed, outside 1920x1080 stage)
+   QUIET OUTER PRESENTATION CHROME (position: absolute inside .deck-viewport
+   so it rotates cleanly together with the 16:9 stage in Mobile Landscape!)
    ========================================================================== */
 .deck-top-chrome {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -1405,7 +1420,7 @@ body.slide-mode-9 #sun-flare-overlay {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
   background: linear-gradient(180deg, rgba(4, 6, 11, 0.78) 0%, rgba(4, 6, 11, 0) 100%);
   pointer-events: none;
 }
@@ -1575,7 +1590,7 @@ body.slide-mode-9 #sun-flare-overlay {
 
 /* Bottom Navigation Bar */
 .deck-bottom-chrome {
-  position: fixed;
+  position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
@@ -1677,7 +1692,7 @@ body.slide-mode-9 #sun-flare-overlay {
 
 /* Overview Modal */
 .overview-modal {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 80;
   display: flex;
@@ -1788,6 +1803,160 @@ kbd {
   font-size: 10.5px;
   color: var(--gold-soft);
   margin-right: 3px;
+}
+
+/* ==========================================================================
+   MOBILE LANDSCAPE PRESENTATION MODE & TOUCH CONTROLS
+   ========================================================================== */
+#btn-mobile-mode.active {
+  border-color: rgba(232, 184, 75, 0.65);
+  color: var(--gold-soft);
+  background: rgba(28, 23, 12, 0.86);
+}
+
+.rotate-banner {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 50px;
+  z-index: 55;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(9, 13, 22, 0.94);
+  border: 1px solid rgba(232, 184, 75, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+.rotate-banner.show {
+  display: flex;
+}
+
+.rotate-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.rotate-banner-text strong {
+  font-size: 13px;
+  color: var(--gold-soft);
+}
+
+.rotate-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rotate-cta {
+  border-color: rgba(232, 184, 75, 0.65);
+  background: rgba(232, 184, 75, 0.16);
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+/* Touch-friendly side edge arrows for effortless phone presentation */
+.mobile-edge-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 45;
+  width: 40px;
+  height: 76px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 9, 16, 0.52);
+  color: rgba(244, 245, 247, 0.85);
+  font-size: 28px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, opacity 0.18s ease;
+}
+
+.mobile-edge-nav:active {
+  background: rgba(232, 184, 75, 0.28);
+  color: var(--gold-soft);
+}
+
+.mobile-edge-nav:disabled {
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.edge-prev { left: max(8px, env(safe-area-inset-left)); }
+.edge-next { right: max(8px, env(safe-area-inset-right)); }
+
+.deck-viewport.mobile-mode .mobile-edge-nav {
+  display: flex;
+}
+
+/* Compact edge chrome in Mobile Mode & small landscape screens */
+.deck-viewport.mobile-mode .deck-top-chrome,
+.deck-viewport.mobile-mode .deck-bottom-chrome {
+  height: 32px;
+}
+
+.deck-viewport.mobile-mode .drag-whisper,
+.deck-viewport.mobile-mode .folio-sec,
+.deck-viewport.mobile-mode .folio-sep {
+  display: none;
+}
+
+.deck-viewport.mobile-mode .chrome-btn {
+  height: 26px;
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+.deck-viewport.mobile-mode .chrome-btn.icon-only {
+  width: 26px;
+  padding: 0;
+}
+
+.deck-viewport.mobile-mode .nav-arrow {
+  height: 24px;
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+.deck-viewport.mobile-mode .slide-dot {
+  width: 11px;
+}
+
+.deck-viewport.mobile-mode .slide-dot.active {
+  width: 22px;
+}
+
+.deck-viewport.mobile-mode .overview-panel {
+  width: min(760px, 94%);
+  max-height: 88%;
+  padding: 14px 16px;
+}
+
+.deck-viewport.mobile-mode .overview-shortcuts {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .folio-sec,
+  .folio-sep,
+  .drag-whisper {
+    display: none;
+  }
+  .chrome-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
 }
 
 /* Reduced Motion Accessibility (mandatory from viewport-base.css) */

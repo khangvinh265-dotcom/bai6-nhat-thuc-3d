@@ -12,12 +12,20 @@
   var current = 0;
 
   // Outer Chrome DOM
+  var viewportEl = document.getElementById('deck-viewport');
   var folioNum = document.getElementById('folio-num');
   var hudSectionLabel = document.getElementById('hud-section-label');
   var dragWhisper = document.getElementById('drag-whisper');
   var progressFill = document.getElementById('progress-fill');
   var btnPrev = document.getElementById('btn-prev');
   var btnNext = document.getElementById('btn-next');
+  var btnMobilePrev = document.getElementById('btn-mobile-prev');
+  var btnMobileNext = document.getElementById('btn-mobile-next');
+  var btnMobileMode = document.getElementById('btn-mobile-mode');
+  var mobileModeLabel = document.getElementById('mobile-mode-label');
+  var rotateBanner = document.getElementById('rotate-banner');
+  var btnBannerLandscape = document.getElementById('btn-banner-landscape');
+  var btnBannerDismiss = document.getElementById('btn-banner-dismiss');
   var slideDotsWrap = document.getElementById('slide-dots');
 
   // Overview Modal
@@ -90,6 +98,8 @@
 
     btnPrev.disabled = (current === 0);
     btnNext.disabled = (current === totalSlides - 1);
+    if (btnMobilePrev) btnMobilePrev.disabled = (current === 0);
+    if (btnMobileNext) btnMobileNext.disabled = (current === totalSlides - 1);
 
     var draggableSlide = (current === 0 || current === 1 || current === 2 || current === 3 || current === 4 || current === 5 || current === 8 || current === 9);
     if (dragWhisper) dragWhisper.style.opacity = draggableSlide ? '0.85' : '0';
@@ -105,6 +115,129 @@
 
   btnPrev.addEventListener('click', function () { goToSlide(current - 1); });
   btnNext.addEventListener('click', function () { goToSlide(current + 1); });
+  if (btnMobilePrev) btnMobilePrev.addEventListener('click', function () { goToSlide(current - 1); });
+  if (btnMobileNext) btnMobileNext.addEventListener('click', function () { goToSlide(current + 1); });
+
+  /* ---------------- MOBILE LANDSCAPE PRESENTATION MODE ---------------- */
+  var mobileModeOn = false;
+  var bannerDismissed = false;
+  var wakeLockSentinel = null;
+
+  function requestWakeLock() {
+    if ('wakeLock' in navigator && navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').then(function (sentinel) {
+        wakeLockSentinel = sentinel;
+      }).catch(function () {});
+    }
+  }
+
+  function releaseWakeLock() {
+    if (wakeLockSentinel) {
+      wakeLockSentinel.release().catch(function () {});
+      wakeLockSentinel = null;
+    }
+  }
+
+  function syncMobileLandscapeState() {
+    var isPortrait = window.innerHeight > window.innerWidth;
+    var isSmallTouch = window.innerWidth <= 920 || ('ontouchstart' in window && Math.min(window.innerWidth, window.innerHeight) <= 520);
+
+    // Force 90deg CSS landscape when Mobile Mode is ON and device is still physically vertical
+    var forceCssLandscape = mobileModeOn && isPortrait;
+
+    if (viewportEl) {
+      viewportEl.classList.toggle('mobile-mode', mobileModeOn);
+      viewportEl.classList.toggle('mobile-force-landscape', forceCssLandscape);
+    }
+    if (global.CosmicScenes) {
+      global.CosmicScenes.setForceLandscape(forceCssLandscape);
+    }
+    if (btnMobileMode) {
+      btnMobileMode.classList.toggle('active', mobileModeOn);
+      btnMobileMode.setAttribute('aria-pressed', mobileModeOn ? 'true' : 'false');
+    }
+    if (mobileModeLabel) {
+      mobileModeLabel.textContent = mobileModeOn ? 'Thoát ĐT' : 'Chế độ ĐT';
+    }
+    if (rotateBanner) {
+      var showHint = !mobileModeOn && !bannerDismissed && isPortrait && isSmallTouch;
+      rotateBanner.classList.toggle('show', showHint);
+      rotateBanner.setAttribute('aria-hidden', showHint ? 'false' : 'true');
+    }
+  }
+
+  function setMobileMode(enable) {
+    mobileModeOn = !!enable;
+    if (mobileModeOn) {
+      requestWakeLock();
+      // Attempt native fullscreen + hardware landscape lock (works on Android Chrome/Edge)
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(function () {
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(function () {});
+          }
+        }).catch(function () {});
+      } else if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(function () {});
+      }
+    } else {
+      releaseWakeLock();
+      if (screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (e) {}
+      }
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+    syncMobileLandscapeState();
+  }
+
+  if (btnMobileMode) {
+    btnMobileMode.addEventListener('click', function () { setMobileMode(!mobileModeOn); });
+  }
+  if (btnBannerLandscape) {
+    btnBannerLandscape.addEventListener('click', function () { setMobileMode(true); });
+  }
+  if (btnBannerDismiss) {
+    btnBannerDismiss.addEventListener('click', function () {
+      bannerDismissed = true;
+      syncMobileLandscapeState();
+    });
+  }
+
+  window.addEventListener('resize', syncMobileLandscapeState);
+  window.addEventListener('orientationchange', syncMobileLandscapeState);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && mobileModeOn) requestWakeLock();
+  });
+
+  // Fast horizontal swipe gesture on non-3D areas (or anywhere in Mobile Mode) to change slides
+  var swipeStart = null;
+  if (viewportEl) {
+    viewportEl.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'BUTTON' || t.id === 'space-canvas')) return;
+      swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, time: Date.now() };
+    }, { passive: true });
+
+    viewportEl.addEventListener('touchend', function (e) {
+      if (!swipeStart || e.changedTouches.length !== 1) return;
+      var rawDx = e.changedTouches[0].clientX - swipeStart.x;
+      var rawDy = e.changedTouches[0].clientY - swipeStart.y;
+      var dt = Date.now() - swipeStart.time;
+      var isRot = viewportEl.classList.contains('mobile-force-landscape');
+      var dx = isRot ? rawDy : rawDx;
+      var dy = isRot ? -rawDx : rawDy;
+      swipeStart = null;
+      if (dt < 450 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goToSlide(current + 1);
+        else goToSlide(current - 1);
+      }
+    }, { passive: true });
+  }
+
+  syncMobileLandscapeState();
 
   var btnResetCam = document.getElementById('btn-reset-cam');
   if (btnResetCam) {
@@ -481,6 +614,10 @@
       case 'r':
       case 'R':
         if (global.CosmicScenes) global.CosmicScenes.resetCamera();
+        break;
+      case 'p':
+      case 'P':
+        setMobileMode(!mobileModeOn);
         break;
       case 'g':
       case 'G':

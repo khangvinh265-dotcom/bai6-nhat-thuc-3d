@@ -16,10 +16,12 @@
   class CosmicSceneManager {
     constructor() {
       this.canvas = document.getElementById('space-canvas');
+      this.viewportEl = document.getElementById('deck-viewport');
       this.stageEl = document.getElementById('deck-stage');
       this.overlayEl = document.getElementById('stage-overlay-layer');
       this.labelsLayer = document.getElementById('scene-labels-layer');
 
+      this.isForceLandscape = false;
       this.stageMetrics = { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight, scale: 1 };
       this.currentSlide = 0;
       this.time = 0;
@@ -73,9 +75,14 @@
     }
 
     /* ---------------- FIXED 1920x1080 STAGE SCALING ---------------- */
+    setForceLandscape(force) {
+      this.isForceLandscape = !!force;
+      this.onResize();
+    }
+
     updateStageLayout() {
-      var vw = window.innerWidth;
-      var vh = window.innerHeight;
+      var vw = this.isForceLandscape ? window.innerHeight : window.innerWidth;
+      var vh = this.isForceLandscape ? window.innerWidth  : window.innerHeight;
       var scale = Math.min(vw / STAGE_W, vh / STAGE_H);
       var w = Math.round(STAGE_W * scale);
       var h = Math.round(STAGE_H * scale);
@@ -995,10 +1002,13 @@
 
       window.addEventListener('pointermove', function (e) {
         if (!self.drag.active) return;
-        var dx = e.clientX - self.drag.startX;
-        var dy = e.clientY - self.drag.startY;
+        var rawDx = e.clientX - self.drag.startX;
+        var rawDy = e.clientY - self.drag.startY;
         self.drag.startX = e.clientX;
         self.drag.startY = e.clientY;
+        // Map touch/mouse delta cleanly when viewport is CSS-rotated +90deg clockwise
+        var dx = self.isForceLandscape ? rawDy : rawDx;
+        var dy = self.isForceLandscape ? -rawDx : rawDy;
         var orb = self.orbit[self.drag.target] || self.orbit.main;
         orb.targetY += dx * 0.0065;
         orb.targetX = clamp(orb.targetX + dy * 0.0055, -0.82, 0.82);
@@ -1069,10 +1079,19 @@
       var elRect = el.getBoundingClientRect();
       if (elRect.width < 8 || elRect.height < 8) return;
 
-      var left = elRect.left - canvasRect.left;
-      var bottom = canvasRect.bottom - elRect.bottom;
-      var width = elRect.width;
-      var height = elRect.height;
+      var left, bottom, width, height;
+      if (this.isForceLandscape) {
+        // Exact inverse mapping for +90deg clockwise rotated .deck-viewport
+        left   = elRect.top - canvasRect.top;
+        bottom = elRect.left - canvasRect.left;
+        width  = elRect.height;
+        height = elRect.width;
+      } else {
+        left   = elRect.left - canvasRect.left;
+        bottom = canvasRect.bottom - elRect.bottom;
+        width  = elRect.width;
+        height = elRect.height;
+      }
 
       subObj.camera.aspect = width / height;
       subObj.camera.updateProjectionMatrix();
